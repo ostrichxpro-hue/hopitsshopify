@@ -87,18 +87,60 @@ and the Shiprocket order flow. Now `false` by default and `false` in
   duplicate every tag. Anything Booster does app-side (sitemap, alt text,
   redirects) is unaffected.
 
-## 4. Before publishing
+## 3a. A silent deploy failure, now fixed
 
-- [ ] Reconnect the Shopify connector with full access, so the draft can be
-      render-tested (`theme_screenshot`) before go-live rather than after.
+Worth recording, because it hid real work for weeks.
+
+Shopify refuses a theme setting whose `default` is an empty string. The delivery
+block's `cod_blocked_prefixes` had `"default": ""`, which made
+`sections/main-product.liquid` invalid. Shopify therefore refused every upsert
+of that file, and refused `templates/product.json` too, because it referenced
+block types the last valid section did not define.
+
+`themeFilesUpsert` reported each of these refusals as success: empty
+`userErrors`, empty `upsertedThemeFiles`. So the PDP conversion blocks
+(`size_help`, `payments`, `addons`, `delivery`) had never actually reached the
+theme, while every deploy looked like it worked. `theme_commit` reports the
+error properly, which is how it surfaced.
+
+Two lessons for this repo: never give a setting a blank default, and verify a
+deploy by reading the file size back rather than trusting the mutation's
+response.
+
+## 4. Verified by rendering (desktop and mobile)
+
+- Homepage, PDP and footer render correctly.
+- All four PDP conversion blocks appear in the right order: sizing
+  reassurance under the size grid, payment line, add-on charms, pincode
+  delivery check.
+- No Shopify wallet button on the PDP — "Add to cart" only, matching live.
+- **Judge.me**: no review widget or stars on the draft. The *live* theme's same
+  PDP was rendered for comparison and shows none either. This product has zero
+  reviews, so Judge.me is hiding both. Behaviour is identical to live; nothing
+  is broken.
+
+## 5. Differences from live that remain, spotted while comparing
+
+- **Welcome offer code.** The live PDP shows a "WELCOME OFFER — Flat ₹100 off
+  your first order, code HOP100" box with tap-to-copy. This theme has no coupon
+  block, so that promo disappears on publish. Worth adding before go-live if the
+  code is still running.
+- Live shows a "24-hour delivery active for Delhi & Gurugram" badge; this theme
+  has a pincode delivery checker instead, which covers more ground.
+- Live has real press logos (IndianRetailer); this theme still has placeholders.
+- Live has the Meera chat pin; removed here by decision.
+
+## 6. Before publishing
+
+- [ ] Decide on the HOP100 welcome offer block (above).
 - [ ] Ask Shiprocket support whether Fastrr needs anything re-enabled for a new
       theme on this store. Usually no — it reads `#sellerDomain` from the page.
 - [ ] Open the preview on a real phone and put one product through to Fastrr's
       checkout screen. Don't pay; just confirm Fastrr opens with the right cart
-      and price.
-- [ ] Check a PDP shows the Judge.me widget.
+      and price. This is the one thing a screenshot cannot prove, because
+      Fastrr's button is injected by its own script against the live domain.
 
-## 5. Publishing, and rollback
+## 7. Publishing, and rollback
 
 Publish from Online Store → Themes. The current theme stays in the store as an
 unpublished theme, so rollback is one click.
@@ -113,16 +155,17 @@ Immediately after publishing:
 - [ ] Place one real order end to end.
 - [ ] Watch orders for the first hour.
 
-## 6. Still open (UI only, not function)
+## 8. Still open (UI only, not function)
 
 - Instagram handle never supplied; tiles are placeholders at 1080×1350.
 - Hero, promo card, shoppable-image and press-logo photography are placeholders.
 - "Exclusive designs" still points at `shop` and duplicates Best sellers / New in.
 - Free shipping threshold is ₹999 against an AOV of ₹1,754 — a margin decision.
 - Zero reviews across 4,175 orders: Judge.me review *requests* are not switched
-  on. Worth fixing regardless of the theme.
+  on. This is why no review widget shows on either theme. Worth fixing
+  regardless of the theme — it is the single cheapest conversion win available.
 
-## 7. Apps left installed
+## 9. Apps left installed
 
 Removing KwikPass and Meera from this theme stops them rendering, but both apps
 stay installed on the store and may still be billing. Uninstall them from Apps
@@ -130,7 +173,7 @@ in the Shopify admin if they are not wanted anywhere. Do that **after** the new
 theme is published and confirmed, not before — uninstalling an app can strip its
 metafields.
 
-## 8. Incidental fix
+## 10. Incidental fix
 
 The live theme references `custom-hopits.css` and `custom-hopits.js`, neither of
 which exists in it — two 404s on every page load today. Not carried over, so

@@ -537,6 +537,18 @@ textarea.field__input { min-height: 12rem; resize: vertical; }
   .scroller { grid-auto-columns: 23%; }
 }
 
+/* Fastrr renders its Buy it Now into .shiprocket-headless; this wrapper just
+   gives it the full width of the buy area and dims it when the variant is
+   unavailable, since the injected button has no concept of stock. */
+.buyinoneclick { width: 100%; margin-top: 1rem; }
+.buyinoneclick.is-disabled .sr-headless-checkout {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.cart-drawer__footer .shiprocket-headless,
+.cart-summary .shiprocket-headless { margin-top: 1rem; }
+
 /* --- Shoppable video reels ------------------------------------------------ */
 
 /* 2.2 cards on a phone, 5 on desktop, which is what the rail is designed

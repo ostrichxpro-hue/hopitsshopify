@@ -35,6 +35,9 @@
             <button type="submit" name="checkout" class="button button--primary button--large button--full">
               {{ 'cart.general.checkout' | t }}
             </button>
+            {%- if settings.enable_fastrr_checkout -%}
+              <div class="shiprocket-headless" data-type="cart"></div>
+            {%- endif -%}
           </form>
 
           <a href="{{ routes.all_products_collection_url }}" class="button button--ghost mt-6" style="display:block;text-align:center">

@@ -219,6 +219,21 @@
                   </button>
                 </div>
 
+                {%- comment -%}
+                  Fastrr mount point. Shiprocket's script does not hunt for the
+                  product form and inject itself; it fills divs that carry
+                  .shiprocket-headless and a data-type, so the Buy it Now button
+                  exists only where one is placed. The live theme puts this
+                  inside the form, directly after add-to-cart, and so does this.
+                {%- endcomment -%}
+                {%- if settings.enable_fastrr_checkout -%}
+                  <div class="buyinoneclick{% unless current_variant.available %} is-disabled{% endunless %}">
+                    <input type="hidden" value="true" id="fastrrCollectionPage">
+                    <input type="hidden" value="{{ product.url }}" name="productUrl">
+                    <div class="shiprocket-headless" data-type="product"></div>
+                  </div>
+                {%- endif -%}
+
                 {%- if block.settings.show_dynamic_checkout -%}
                   {{ form | payment_button }}
                 {%- endif -%}

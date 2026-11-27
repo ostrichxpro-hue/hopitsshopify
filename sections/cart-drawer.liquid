@@ -70,6 +70,9 @@
           <button type="submit" name="checkout" class="button button--primary button--large button--full">
             {{ 'cart.general.checkout' | t }}
           </button>
+          {%- if settings.enable_fastrr_checkout -%}
+            <div class="shiprocket-headless" data-type="mini-cart"></div>
+          {%- endif -%}
         </form>
 
         {%- if settings.cart_type == 'drawer' -%}

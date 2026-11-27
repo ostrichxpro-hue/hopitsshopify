@@ -51,9 +51,38 @@ Ported from `snippets/sr-checkout.liquid` and verified against the live file:
 - `template: custom-text`, `customText: "Buy it Now"` — matches.
 - Button: 40px radius and `#90C379` background — `radius_button` is already 40
   and `--hp-primary` is `#90C379`, so visually identical.
-- `snippets/checkout-switcher.liquid` is ported verbatim: `Asia/Kolkata` and
-  `Asia/Calcutta` get Fastrr and Shopify's button is hidden; everyone else gets
-  Shopify's and `.shiprocket-headless` is hidden.
+- `snippets/checkout-switcher.liquid`: `Asia/Kolkata` and `Asia/Calcutta` get
+  Fastrr and Shopify's button is hidden; everyone else gets Shopify's and
+  `.shiprocket-headless` is hidden. Verified in a browser across four
+  timezones.
+
+### Mount points — a blocker that was missed and is now fixed
+
+Porting `sr-checkout.liquid` loads Fastrr's script and styles, but Fastrr does
+**not** find the product form and inject itself. It fills elements the theme
+provides, matched by class and `data-type`. Without them there is no Buy it Now
+anywhere, which is exactly what this theme had until it was caught.
+
+The live theme has three anchors; this theme now matches all three:
+
+| Surface | Anchor |
+| --- | --- |
+| Product page | `<div class="shiprocket-headless" data-type="product">`, inside the product form after add-to-cart, with the `fastrrCollectionPage` and `productUrl` hidden inputs |
+| Cart drawer | `<div class="shiprocket-headless" data-type="mini-cart">`, inside the cart form |
+| Cart page | `<div class="shiprocket-headless" data-type="cart">`, inside the cart form |
+
+One deliberate difference: the live cart page ships pre-rendered button markup
+inside its anchor, while the product and drawer anchors are empty and Fastrr
+fills them. Since the empty form demonstrably works on two of three surfaces,
+all three are empty here. If the cart page turns out to need the pre-rendered
+markup, that is the one spot to check.
+
+The switcher was also hardened. For India it now hides the whole
+`.shopify-payment-button` container rather than only its unbranded child. A
+browser test across four timezones confirmed the live theme's narrower selector
+leaves Shop Pay visible to Indian shoppers — a route straight past Fastrr. It
+is latent on the live site only because the payment button block is disabled
+there; this closes it properly.
 
 ### Shopify dynamic checkout button — divergence, fixed
 

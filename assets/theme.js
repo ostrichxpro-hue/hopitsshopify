@@ -1042,6 +1042,48 @@
     }
   });
 
+  /* --- Copy a discount code ------------------------------------------------ */
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy-code]');
+    if (!btn) return;
+    e.preventDefault();
+    var code = btn.getAttribute('data-copy-code');
+    if (!code) return;
+
+    function done() {
+      btn.classList.add('is-copied');
+      toast(strings.code_copied || 'Code copied');
+      setTimeout(function () {
+        btn.classList.remove('is-copied');
+      }, 1600);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+
+    function fallback() {
+      // execCommand still covers older in-app browsers, which are common here.
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done();
+      } catch (err) {
+        /* nothing more we can do; the code is visible on screen anyway */
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
   /* --- Facets: submit filter forms without a full reload ------------------- */
 
   function Facets(root) {

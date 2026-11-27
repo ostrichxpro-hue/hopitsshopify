@@ -299,6 +299,36 @@
               </span>
             </div>
 
+          {%- when 'offer' -%}
+            {%- comment -%}
+              Advertises a checkout code. Fastrr codes live in Shiprocket, not
+              in Shopify discounts, so this block only displays one.
+            {%- endcomment -%}
+            {%- if block.settings.title != blank or block.settings.description != blank -%}
+              <div class="offer-box" {{ block.shopify_attributes }}>
+                <span class="offer-box__icon">{% render 'icon', icon: 'tag' %}</span>
+                <span class="offer-box__body">
+                  {%- if block.settings.title != blank -%}
+                    <span class="offer-box__title">{{ block.settings.title | escape }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.description != blank -%}
+                    <span class="offer-box__text">{{ block.settings.description | escape }}</span>
+                  {%- endif -%}
+                </span>
+                {%- if block.settings.code != blank -%}
+                  <button
+                    type="button"
+                    class="offer-box__code"
+                    data-copy-code="{{ block.settings.code | escape }}"
+                    aria-label="{{ 'products.product.copy_code' | t: code: block.settings.code }}"
+                  >
+                    <span class="offer-box__code-value">{{ block.settings.code | escape }}</span>
+                    <span class="offer-box__code-hint">{{ block.settings.copy_label | escape }}</span>
+                  </button>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
           {%- when 'payments' -%}
             <div class="pay-row" {{ block.shopify_attributes }}>
               {%- if block.settings.text != blank -%}
@@ -456,6 +486,18 @@
       "settings": [
         { "type": "text", "id": "text", "label": "Text", "default": "Between sizes? Go a size up — and swap it free within 7 days if it's wrong." },
         { "type": "text", "id": "link_label", "label": "Link label", "default": "Find my size" }
+      ]
+    },
+    {
+      "type": "offer",
+      "name": "Offer code",
+      "limit": 3,
+      "settings": [
+        { "type": "paragraph", "content": "Displays a code that customers enter at checkout. Fastrr codes are set up in Shiprocket, not in Shopify discounts, so this block advertises the code but does not create it." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Welcome offer" },
+        { "type": "text", "id": "description", "label": "Description", "default": "Flat ₹100 off your first order with us." },
+        { "type": "text", "id": "code", "label": "Code", "info": "Leave empty to show the message with no code chip." },
+        { "type": "text", "id": "copy_label", "label": "Copy hint", "default": "Tap to copy" }
       ]
     },
     {

@@ -1,5 +1,6 @@
 {
   "current": {
+    "favicon": "shopify://shop_images/Icon.jpg",
     "logo_width": 140,
     "brand_tagline": "Shoes built for little adventurers.",
     "color_ink": "#17210F",
@@ -51,7 +52,22 @@
     "support_email": "support@hopits.in",
     "enable_structured_data": true,
     "sections": {},
-    "blocks": {},
+    "blocks": {
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "7574346252384720592": {
+        "type": "shopify://apps/meera/blocks/app-embed/019aed15-5ea0-7437-8272-f7efc6fef9e9",
+        "disabled": false,
+        "settings": {
+          "pin_position": "right",
+          "theme_name": "dawn",
+          "custom_theme_selector": ""
+        }
+      }
+    },
     "color_deep": "#4A7836",
     "color_warn": "#B45309",
     "color_star": "#C8860A",

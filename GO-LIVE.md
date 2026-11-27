@@ -103,9 +103,13 @@ block types the last valid section did not define.
 theme, while every deploy looked like it worked. `theme_commit` reports the
 error properly, which is how it surfaced.
 
-Two lessons for this repo: never give a setting a blank default, and verify a
-deploy by reading the file size back rather than trusting the mutation's
-response.
+Separately, `themeFilesUpsert` with a URL body later failed to apply seven
+files that had no schema to validate at all, including plain CSS and JS, again
+reporting success. So the URL upsert path is not trustworthy in general here.
+
+Three lessons for this repo: never give a setting a blank default; deploy with
+`theme_bash` plus `theme_commit`, which reports real errors; and verify every
+deploy by reading file sizes back rather than trusting the response.
 
 ## 4. Verified by rendering (desktop and mobile)
 
@@ -121,10 +125,12 @@ response.
 
 ## 5. Differences from live that remain, spotted while comparing
 
-- **Welcome offer code.** The live PDP shows a "WELCOME OFFER — Flat ₹100 off
-  your first order, code HOP100" box with tap-to-copy. This theme has no coupon
-  block, so that promo disappears on publish. Worth adding before go-live if the
-  code is still running.
+- ~~Welcome offer code.~~ **Done.** HOP100 is a Fastrr code configured in
+  Shiprocket, not a Shopify discount, so publishing never threatened the code
+  itself — only the PDP box that advertises it. An "Offer code" block now
+  renders that box under the add-to-cart button, with tap-to-copy. Title,
+  description, code and hint are all block settings, and the block can be used
+  up to three times for stacked offers. Verified rendering.
 - Live shows a "24-hour delivery active for Delhi & Gurugram" badge; this theme
   has a pincode delivery checker instead, which covers more ground.
 - Live has real press logos (IndianRetailer); this theme still has placeholders.
@@ -132,7 +138,6 @@ response.
 
 ## 6. Before publishing
 
-- [ ] Decide on the HOP100 welcome offer block (above).
 - [ ] Ask Shiprocket support whether Fastrr needs anything re-enabled for a new
       theme on this store. Usually no — it reads `#sellerDomain` from the page.
 - [ ] Open the preview on a real phone and put one product through to Fastrr's

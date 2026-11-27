@@ -203,10 +203,18 @@
       "settings": {
         "background": "surface"
       }
+    },
+    "video": {
+      "type": "product-video",
+      "settings": {
+        "heading": "See it in motion",
+        "background": "default"
+      }
     }
   },
   "order": [
     "main",
+    "video",
     "aplus",
     "reviews",
     "related",

@@ -89,7 +89,12 @@
           selectSize: {{ 'products.product.select_size_first' | t | json }},
           cartError: {{ 'cart.general.cart_error' | t | json }},
           copied: {{ 'general.share.copied' | t | json }},
-          code_copied: {{ 'products.product.code_copied' | t | json }}
+          code_copied: {{ 'products.product.code_copied' | t | json }},
+          reel_close: {{ 'products.reels.close' | t | json }},
+          reel_mute: {{ 'products.reels.mute' | t | json }},
+          reel_unmute: {{ 'products.reels.unmute' | t | json }},
+          reel_view: {{ 'products.reels.view_product' | t | json }},
+          reel_sold_out: {{ 'products.reels.sold_out' | t | json }}
         },
         freeShipping: {
           enabled: {{ settings.cart_free_shipping_bar | json }},

@@ -723,6 +723,53 @@
         "mobile_style": "marquee",
         "mobile_speed": 45
       }
+    },
+    "reels": {
+      "type": "shoppable-video",
+      "blocks": {
+        "r1": {
+          "type": "reel",
+          "settings": {
+            "product": "trotter-peach-butterfly-ballerinas"
+          }
+        },
+        "r2": {
+          "type": "reel",
+          "settings": {
+            "product": "surge-flutter-by-kicks-sports-shoes-for-girls"
+          }
+        },
+        "r3": {
+          "type": "reel",
+          "settings": {
+            "product": "explorer-wings-of-gold-loafers"
+          }
+        },
+        "r4": {
+          "type": "reel",
+          "settings": {
+            "product": "beige-butterfly-ballerinas-flat"
+          }
+        },
+        "r5": {
+          "type": "reel",
+          "settings": {
+            "product": "gardenia-beige-floral-ballerinas"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "settings": {
+        "heading": "Shop the reels",
+        "subheading": "Tap a video to watch and shop.",
+        "background": "surface"
+      }
     }
   },
   "order": [
@@ -736,6 +783,7 @@
     "promos",
     "story",
     "new_in",
+    "reels",
     "shop_the_look",
     "testimonials",
     "faq",

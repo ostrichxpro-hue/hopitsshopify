@@ -108,6 +108,15 @@
       "show_more": "Show more",
       "show_less": "Show less"
     },
+    "reels": {
+      "play_for": "Play video for {{ title }}",
+      "close": "Close video",
+      "unmute": "Unmute",
+      "mute": "Mute",
+      "view_product": "View product",
+      "sold_out": "Sold out",
+      "scroll_hint": "Swipe up for more"
+    },
     "size_guide": {
       "title": "Find the right size",
       "intro": "Kids' feet grow about 1 cm every few months. Measure before every new pair.",

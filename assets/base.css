@@ -537,6 +537,177 @@ textarea.field__input { min-height: 12rem; resize: vertical; }
   .scroller { grid-auto-columns: 23%; }
 }
 
+/* --- Shoppable video reels ------------------------------------------------ */
+
+/* 2.2 cards on a phone, 5 on desktop, which is what the rail is designed
+   around: a half-visible card is the affordance that it scrolls. */
+.reel-rail { grid-auto-columns: 42%; align-items: start; }
+@media screen and (min-width: 750px) {
+  .reel-rail { grid-auto-columns: 30%; }
+}
+@media screen and (min-width: 990px) {
+  .reel-rail { grid-auto-columns: calc((100% - 4 * 2.4rem) / 5); gap: 2.4rem; }
+}
+
+.reel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.reel-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--hp-radius-card);
+  overflow: hidden;
+  background: var(--hp-image-bg);
+}
+.reel-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel-card__play {
+  position: absolute;
+  inset: auto 1rem 1rem auto;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+.reel-card__play svg { width: 1.6rem; height: 1.6rem; margin-left: 0.2rem; }
+.reel-card__info { display: flex; flex-direction: column; gap: 0.2rem; }
+.reel-card__title {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.reel-card__price .price { font-size: 1.3rem; gap: 0.5rem; }
+.reel-card--solo { max-width: 32rem; margin-inline: auto; }
+
+@media (hover: hover) {
+  .reel-card:hover .reel-card__play { background: var(--hp-deep); }
+}
+
+/* The viewer itself. Fixed rather than a dialog element so the scroll-snap
+   track can own the full viewport on iOS, where dialog sizing is unreliable. */
+.reel-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #000;
+}
+.reel-viewer__track {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.reel-viewer__track::-webkit-scrollbar { display: none; }
+
+.reel-slide {
+  position: relative;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.reel-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.reel-slide__scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+.reel-slide__shop {
+  position: absolute;
+  inset: auto 1.2rem calc(1.6rem + env(safe-area-inset-bottom)) 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--hp-radius-card);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--hp-ink);
+  text-decoration: none;
+}
+.reel-slide__thumb {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: calc(var(--hp-radius-card) - 8px);
+  object-fit: cover;
+  flex: 0 0 auto;
+  background: var(--hp-image-bg);
+}
+.reel-slide__meta { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1 1 auto; }
+.reel-slide__title {
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.reel-slide__price .price { font-size: 1.4rem; gap: 0.5rem; }
+.reel-slide__cta { flex: 0 0 auto; padding: 0.9rem 1.6rem; font-size: 1.3rem; }
+
+.reel-viewer__btn {
+  position: absolute;
+  top: calc(1.2rem + env(safe-area-inset-top));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.reel-viewer__btn svg { width: 2.2rem; height: 2.2rem; }
+.reel-viewer__close { right: 1.2rem; }
+.reel-viewer__mute { left: 1.2rem; }
+
+/* On a wide screen the reel keeps phone proportions and is centred, which is
+   how every shoppable-video feed behaves; full-bleed 9:16 on a desktop
+   monitor is unwatchable. */
+@media screen and (min-width: 750px) {
+  .reel-slide video {
+    width: auto;
+    max-width: min(46rem, 100%);
+    border-radius: var(--hp-radius-card);
+  }
+  .reel-slide__shop {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(44rem, calc(100% - 4rem));
+  }
+}
+
 /* --- Decorative blobs ----------------------------------------------------- */
 .blob {
   position: absolute;

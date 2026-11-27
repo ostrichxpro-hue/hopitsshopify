@@ -1,0 +1,135 @@
+{%- comment -%}
+  Shoppable video rail.
+
+  Each block points at a product; the reel itself is read from that product's
+  custom.shoppable_video metafield rather than being picked per block. That way
+  the homepage rail and the product page always show the same clip, and there is
+  only ever one place to change it.
+
+  Blocks whose product has no reel are skipped silently, so the rail can be set
+  up before every video is uploaded.
+{%- endcomment -%}
+
+{%- capture reels_raw -%}
+  {%- for block in section.blocks -%}
+    {%- assign p = block.settings.product -%}
+    {%- if p != blank and p.metafields.custom.shoppable_video.value != blank -%}
+      {% render 'reel-data', p: p %}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign reels_json = reels_raw | strip | remove_first: ',' -%}
+
+{%- if reels_json != blank -%}
+  <div
+    class="section{% if section.settings.background == 'surface' %} section--surface{% endif %}"
+    data-reel-rail
+  >
+    <div class="page-width">
+      <div class="section-header section-header--center">
+        <div class="section-header__text">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="section-header__title h2">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.subheading != blank -%}
+            <p class="section-header__subtitle">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+          <span class="squiggle">{% render 'icon', icon: 'squiggle' %}</span>
+        </div>
+      </div>
+
+      <div class="scroller reel-rail" data-scroller>
+        {%- assign idx = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- assign v = p.metafields.custom.shoppable_video.value -%}
+          {%- if p != blank and v != blank -%}
+            <button
+              type="button"
+              class="reel-card"
+              data-reel-open="{{ idx }}"
+              aria-label="{{ 'products.reels.play_for' | t: title: p.title }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="reel-card__media media">
+                <img
+                  src="{{ v.preview_image | image_url: width: 600 }}"
+                  srcset="{{ v.preview_image | image_url: width: 400 }} 400w, {{ v.preview_image | image_url: width: 800 }} 800w"
+                  sizes="(min-width: 990px) 18vw, 42vw"
+                  alt="{{ p.title | escape }}"
+                  loading="lazy"
+                  width="400"
+                  height="711"
+                >
+                <span class="reel-card__play">{% render 'icon', icon: 'play' %}</span>
+              </span>
+              <span class="reel-card__info">
+                <span class="reel-card__title">{{ p.title | escape }}</span>
+                <span class="reel-card__price">{% render 'price', product: p, use_variant: false %}</span>
+              </span>
+            </button>
+            {%- assign idx = idx | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <script type="application/json" data-reel-json>[{{ reels_json }}]</script>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="section">
+    <div class="page-width">
+      <p class="empty-state">
+        No reels yet. Add a product block, then set that product's
+        <strong>Shoppable video</strong> metafield to a vertical video in Content &rarr; Files.
+      </p>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shoppable video",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Pick the products to feature. Each reel is read from that product's \"Shoppable video\" metafield, so the same clip appears here and on the product page. Products without one are skipped."
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the reels" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Tap a video to watch and shop." },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "default", "label": "Page background" },
+        { "value": "surface", "label": "Soft surface" }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Reel",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Shoppable video",
+      "blocks": [
+        { "type": "reel" },
+        { "type": "reel" },
+        { "type": "reel" },
+        { "type": "reel" },
+        { "type": "reel" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+{%- comment -%}
+  Emits one JSON entry for a product's shoppable reel, preceded by a comma.
+  The caller strips the leading comma, which keeps the comma handling in one
+  place rather than threading a "first item" flag through every loop.
+
+  Accepts: p (product)
+{%- endcomment -%}
+{%- assign v = p.metafields.custom.shoppable_video.value -%}
+{%- capture reel_price_html %}{% render 'price', product: p, use_variant: false %}{% endcapture -%}
+,{
+  "title": {{ p.title | json }},
+  "url": {{ p.url | json }},
+  "poster": {{ v.preview_image | image_url: width: 720 | json }},
+  "thumb": {{ p.featured_image | image_url: width: 160 | json }},
+  "available": {{ p.available | json }},
+  "price_html": {{ reel_price_html | strip_newlines | strip | json }},
+  "sources": [
+    {%- assign first_src = true -%}
+    {%- for s in v.sources -%}
+      {%- if s.format == 'mp4' -%}
+        {%- unless first_src %},{% endunless %}{"url": {{ s.url | json }}, "type": {{ s.mime_type | json }}}
+        {%- assign first_src = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ]
+}

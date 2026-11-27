@@ -1084,6 +1084,228 @@
     }
   });
 
+  /* --- Shoppable video reels ----------------------------------------------- */
+
+  /**
+   * A full-screen vertical reel viewer, shared by the homepage rail and the
+   * product page. Slides are built once per open from the rail's JSON; videos
+   * are hydrated only for the current slide and its neighbours, because a lot
+   * of this traffic is on mobile data and a rail can hold twenty clips.
+   */
+  var Reels = (function () {
+    var root = null;
+    var track = null;
+    var slides = [];
+    var data = [];
+    var current = 0;
+    var muted = true;
+    var observer = null;
+
+    function videoAt(i) {
+      return slides[i] ? slides[i].querySelector('video') : null;
+    }
+
+    function hydrate(i) {
+      var slide = slides[i];
+      if (!slide || slide.dataset.hydrated === 'true') return;
+      var video = slide.querySelector('video');
+      if (!video) return;
+      (data[i].sources || []).forEach(function (src) {
+        var el = document.createElement('source');
+        el.src = src.url;
+        el.type = src.type;
+        video.appendChild(el);
+      });
+      video.load();
+      slide.dataset.hydrated = 'true';
+    }
+
+    function playOnly(i) {
+      current = i;
+      [i - 1, i, i + 1].forEach(hydrate);
+      slides.forEach(function (slide, n) {
+        var video = slide.querySelector('video');
+        if (!video) return;
+        if (n === i) {
+          video.muted = muted;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+    }
+
+    function buildSlide(reel, i) {
+      var slide = document.createElement('div');
+      slide.className = 'reel-slide';
+      slide.setAttribute('data-reel-slide', String(i));
+
+      var shop =
+        '<a class="reel-slide__shop" href="' +
+        reel.url +
+        '">' +
+        (reel.thumb ? '<img class="reel-slide__thumb" src="' + reel.thumb + '" alt="" width="56" height="56">' : '') +
+        '<span class="reel-slide__meta">' +
+        '<span class="reel-slide__title">' +
+        reel.title +
+        '</span>' +
+        '<span class="reel-slide__price">' +
+        (reel.price_html || '') +
+        '</span>' +
+        '</span>' +
+        '<span class="reel-slide__cta button button--primary">' +
+        (reel.available ? strings.reel_view || 'View product' : strings.reel_sold_out || 'Sold out') +
+        '</span>' +
+        '</a>';
+
+      slide.innerHTML =
+        '<video playsinline muted loop preload="none" poster="' +
+        (reel.poster || '') +
+        '"></video>' +
+        '<div class="reel-slide__scrim"></div>' +
+        shop;
+      return slide;
+    }
+
+    function observe() {
+      if (!('IntersectionObserver' in window)) return;
+      observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && entry.intersectionRatio > 0.6) {
+              playOnly(Number(entry.target.getAttribute('data-reel-slide')));
+            }
+          });
+        },
+        { root: track, threshold: [0.6] }
+      );
+      slides.forEach(function (slide) {
+        observer.observe(slide);
+      });
+    }
+
+    function close() {
+      if (!root) return;
+      slides.forEach(function (slide) {
+        var v = slide.querySelector('video');
+        if (v) {
+          v.pause();
+          v.removeAttribute('src');
+          while (v.firstChild) v.removeChild(v.firstChild);
+        }
+      });
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      root.remove();
+      root = null;
+      track = null;
+      slides = [];
+      document.body.classList.remove('no-scroll');
+    }
+
+    function setMuted(next) {
+      muted = next;
+      var v = videoAt(current);
+      if (v) v.muted = muted;
+      var btn = root && root.querySelector('[data-reel-mute]');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(!muted));
+        btn.innerHTML = muted ? ICON_SOUND_OFF : ICON_SOUND_ON;
+        btn.setAttribute('aria-label', muted ? strings.reel_unmute || 'Unmute' : strings.reel_mute || 'Mute');
+      }
+    }
+
+    function open(reels, start) {
+      close();
+      data = reels;
+      root = document.createElement('div');
+      root.className = 'reel-viewer';
+      root.setAttribute('role', 'dialog');
+      root.setAttribute('aria-modal', 'true');
+      root.innerHTML =
+        '<button type="button" class="reel-viewer__btn reel-viewer__close" data-reel-close aria-label="' +
+        (strings.reel_close || 'Close video') +
+        '">' +
+        ICON_CLOSE +
+        '</button>' +
+        '<button type="button" class="reel-viewer__btn reel-viewer__mute" data-reel-mute aria-pressed="false"></button>' +
+        '<div class="reel-viewer__track" data-reel-track></div>';
+
+      track = root.querySelector('[data-reel-track]');
+      slides = reels.map(function (reel, i) {
+        var slide = buildSlide(reel, i);
+        track.appendChild(slide);
+        return slide;
+      });
+
+      document.body.appendChild(root);
+      document.body.classList.add('no-scroll');
+      setMuted(true);
+
+      // Jump to the tapped reel before anything is observed, so the viewer
+      // never flashes the first clip on its way to the right one.
+      var index = Math.max(0, Math.min(start || 0, slides.length - 1));
+      track.scrollTop = index * track.clientHeight;
+      hydrate(index);
+      requestAnimationFrame(function () {
+        track.scrollTop = index * track.clientHeight;
+        playOnly(index);
+        observe();
+      });
+    }
+
+    return {
+      open: open,
+      close: close,
+      toggleMute: function () {
+        setMuted(!muted);
+      },
+      isOpen: function () {
+        return !!root;
+      }
+    };
+  })();
+
+  var ICON_CLOSE =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+  var ICON_SOUND_ON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L12 19V5L7.5 9z"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.5 7.5 0 0 1 0 10.8"/></svg>';
+  var ICON_SOUND_OFF =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L12 19V5L7.5 9z"/><path d="m16.5 9.5 5 5m0-5-5 5"/></svg>';
+
+  document.addEventListener('click', function (e) {
+    var opener = e.target.closest('[data-reel-open]');
+    if (opener) {
+      var rail = opener.closest('[data-reel-rail]');
+      var json = rail && rail.querySelector('[data-reel-json]');
+      if (!json) return;
+      var reels;
+      try {
+        reels = JSON.parse(json.textContent);
+      } catch (err) {
+        return;
+      }
+      if (!reels || !reels.length) return;
+      e.preventDefault();
+      Reels.open(reels, Number(opener.getAttribute('data-reel-open')) || 0);
+      return;
+    }
+    if (e.target.closest('[data-reel-close]')) {
+      Reels.close();
+      return;
+    }
+    if (e.target.closest('[data-reel-mute]')) {
+      Reels.toggleMute();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && Reels.isOpen()) Reels.close();
+  });
+
   /* --- Facets: submit filter forms without a full reload ------------------- */
 
   function Facets(root) {

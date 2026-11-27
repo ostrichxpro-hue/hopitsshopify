@@ -1,0 +1,68 @@
+{%- comment -%}
+  The product's own reel, read from the same custom.shoppable_video metafield
+  the homepage rail uses. Tapping it opens the same full-screen viewer.
+{%- endcomment -%}
+{%- assign v = product.metafields.custom.shoppable_video.value -%}
+{%- if v != blank -%}
+  {%- capture reels_raw %}{% render 'reel-data', p: product %}{% endcapture -%}
+  {%- assign reels_json = reels_raw | strip | remove_first: ',' -%}
+
+  <div
+    class="section{% if section.settings.background == 'surface' %} section--surface{% endif %}"
+    data-reel-rail
+  >
+    <div class="page-width page-width--narrow">
+      {%- if section.settings.heading != blank -%}
+        <div class="section-header section-header--center">
+          <div class="section-header__text">
+            <h2 class="section-header__title h2">{{ section.settings.heading | escape }}</h2>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="reel-card reel-card--solo"
+        data-reel-open="0"
+        aria-label="{{ 'products.reels.play_for' | t: title: product.title }}"
+      >
+        <span class="reel-card__media media">
+          <img
+            src="{{ v.preview_image | image_url: width: 800 }}"
+            alt="{{ product.title | escape }}"
+            loading="lazy"
+            width="400"
+            height="711"
+          >
+          <span class="reel-card__play">{% render 'icon', icon: 'play' %}</span>
+        </span>
+      </button>
+    </div>
+
+    <script type="application/json" data-reel-json>[{{ reels_json }}]</script>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product video",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows this product's \"Shoppable video\" metafield. The section renders nothing on products that do not have one."
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See it in motion" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "default", "label": "Page background" },
+        { "value": "surface", "label": "Soft surface" }
+      ],
+      "default": "default"
+    }
+  ]
+}
+{% endschema %}

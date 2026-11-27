@@ -15,7 +15,7 @@ These are store-level, not theme-level. Swapping the theme cannot change them.
 
 | Thing | Where it lives |
 | --- | --- |
-| Razorpay | Shopify Settings → Payments, **or** inside the Shiprocket/Fastrr dashboard. No Razorpay code exists in either theme (all 443 live theme files checked). |
+| Razorpay | Configured in **both** Shopify Settings → Payments and the Fastrr dashboard, so both checkout paths are covered. No Razorpay code exists in either theme (all 443 live theme files checked). |
 | Shiprocket shipping, tracking, COD rules | Shiprocket dashboard |
 | Products, variants, metafields, collections | Store data |
 | Discounts, customers, orders | Store data |
@@ -29,10 +29,10 @@ App embeds are stored per theme in `config/settings_data.json` under `"blocks"`.
 This theme's `settings_data.json` was written from scratch, so that map was
 empty. Publishing as-is would have silently switched off both apps.
 
-The live theme has exactly two enabled, now copied across with their settings:
+The live theme had two enabled. Judge.me is carried across; Meera is dropped
+by decision (see section 3).
 
-- `shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-…`
-- `shopify://apps/meera/blocks/app-embed/019aed15-…` (`pin_position: right`)
+- `shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-…` — kept
 
 Why this mattered for Judge.me in particular: the HTML in the `judgeme.widget`
 metafield ships with its own `<style class='jdgm-temp-hiding-style'>
@@ -76,10 +76,12 @@ and the Shiprocket order flow. Now `false` by default and `false` in
   — excluded on request. It was already commented out in the live
   `theme.liquid` and its `goEnable` / `mid` settings sit unused, so this changes
   nothing that is currently running.
-- **KwikPass** (`kwikpass.liquid`, `kwikpass-add-button.liquid`) — excluded on
-  request. Unlike GoKwik, **this one is live and active**: it is the OTP /
-  one-click login. Dropping it means customers lose that path and fall back to
-  Shopify's normal account and guest flow. A decision, not an accident.
+- **KwikPass** (`kwikpass.liquid`, `kwikpass-add-button.liquid`) — removed by
+  decision. Unlike GoKwik, this one is live and active today: it is the OTP /
+  one-click login. Customers lose that path and fall back to Shopify's normal
+  account and guest flow.
+- **Meera** app embed — removed by decision. It was the floating chat pin on the
+  right. The Shiprocket Eva chatbot stays, so there is still a chat entry point.
 - **Booster SEO** (`booster-seo.liquid`) — not ported. `snippets/meta-tags.liquid`
   writes its own title, description, OG, Twitter and JSON-LD; running both would
   duplicate every tag. Anything Booster does app-side (sitemap, alt text,
@@ -89,15 +91,12 @@ and the Shiprocket order flow. Now `false` by default and `false` in
 
 - [ ] Reconnect the Shopify connector with full access, so the draft can be
       render-tested (`theme_screenshot`) before go-live rather than after.
-- [ ] Confirm where Razorpay is configured: Shopify Payments, or inside Fastrr.
-- [ ] Decide on KwikPass: keep it (port it back) or drop it.
 - [ ] Ask Shiprocket support whether Fastrr needs anything re-enabled for a new
       theme on this store. Usually no — it reads `#sellerDomain` from the page.
 - [ ] Open the preview on a real phone and put one product through to Fastrr's
       checkout screen. Don't pay; just confirm Fastrr opens with the right cart
       and price.
-- [ ] Check a PDP shows the Judge.me widget and the Meera pin, and that the
-      Meera pin does not collide with the mobile tab bar.
+- [ ] Check a PDP shows the Judge.me widget.
 
 ## 5. Publishing, and rollback
 
@@ -106,11 +105,11 @@ unpublished theme, so rollback is one click.
 
 Immediately after publishing:
 
-- [ ] Re-open Theme settings → App embeds and confirm Judge.me and Meera are
-      both toggled on. The entries were written by hand using the app-block
-      UUIDs from the live theme; if either app has shipped a new block version
-      since, Shopify may ignore a stale UUID. Toggling in the editor rewrites it
-      correctly.
+- [ ] Re-open Theme settings → App embeds and confirm Judge.me is toggled on,
+      and that Meera and KwikPass are off. The Judge.me entry was written by
+      hand using the app-block UUID from the live theme; if the app has shipped
+      a new block version since, Shopify may ignore a stale UUID. Toggling it in
+      the editor rewrites it correctly.
 - [ ] Place one real order end to end.
 - [ ] Watch orders for the first hour.
 
@@ -123,7 +122,15 @@ Immediately after publishing:
 - Zero reviews across 4,175 orders: Judge.me review *requests* are not switched
   on. Worth fixing regardless of the theme.
 
-## 7. Incidental fix
+## 7. Apps left installed
+
+Removing KwikPass and Meera from this theme stops them rendering, but both apps
+stay installed on the store and may still be billing. Uninstall them from Apps
+in the Shopify admin if they are not wanted anywhere. Do that **after** the new
+theme is published and confirmed, not before — uninstalling an app can strip its
+metafields.
+
+## 8. Incidental fix
 
 The live theme references `custom-hopits.css` and `custom-hopits.js`, neither of
 which exists in it — two 404s on every page load today. Not carried over, so

@@ -1,0 +1,130 @@
+# Go-live checklist
+
+Draft theme: **Hopits D2C (Claude draft)** — `gid://shopify/OnlineStoreTheme/131173548078`
+Preview: https://www.hopits.com/?preview_theme_id=131173548078
+Current live theme: **Fastrr\<Vivek\> of Hopits - Vivek June 01_Update** — `gid://shopify/OnlineStoreTheme/130129756206`
+
+Goal: nothing changes except UI and UX. Checkout stays Fastrr, payments stay
+Razorpay, Judge.me keeps working.
+
+---
+
+## 1. Not affected by publishing a theme — no action needed
+
+These are store-level, not theme-level. Swapping the theme cannot change them.
+
+| Thing | Where it lives |
+| --- | --- |
+| Razorpay | Shopify Settings → Payments, **or** inside the Shiprocket/Fastrr dashboard. No Razorpay code exists in either theme (all 443 live theme files checked). |
+| Shiprocket shipping, tracking, COD rules | Shiprocket dashboard |
+| Products, variants, metafields, collections | Store data |
+| Discounts, customers, orders | Store data |
+| Judge.me review *data* | Store data, synced into `judgeme.badge` / `judgeme.widget` product metafields |
+
+## 2. Theme-level — found and fixed
+
+### App embeds (this was the real landmine)
+
+App embeds are stored per theme in `config/settings_data.json` under `"blocks"`.
+This theme's `settings_data.json` was written from scratch, so that map was
+empty. Publishing as-is would have silently switched off both apps.
+
+The live theme has exactly two enabled, now copied across with their settings:
+
+- `shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-…`
+- `shopify://apps/meera/blocks/app-embed/019aed15-…` (`pin_position: right`)
+
+Why this mattered for Judge.me in particular: the HTML in the `judgeme.widget`
+metafield ships with its own `<style class='jdgm-temp-hiding-style'>
+.jdgm-rev-widg{display:none}</style>`, and `judgeme.badge` carries an inline
+`display:none`. Without the embed's script to unhide them, both render
+**nothing at all** — no error, just gone.
+
+### Fastrr headless checkout
+
+Ported from `snippets/sr-checkout.liquid` and verified against the live file:
+
+- `sellerDomain` uses `{{ shop.domain }}`; the shop's primary domain resolves to
+  `www.hopits.com`, identical to the live hardcoded value.
+- Same scripts: `channels/shopify.js`, `shiprocket-sns`, `shiprocket-pad`.
+  `shiprocketMarketing.js` stays commented out, as live.
+- `template: custom-text`, `customText: "Buy it Now"` — matches.
+- Button: 40px radius and `#90C379` background — `radius_button` is already 40
+  and `--hp-primary` is `#90C379`, so visually identical.
+- `snippets/checkout-switcher.liquid` is ported verbatim: `Asia/Kolkata` and
+  `Asia/Calcutta` get Fastrr and Shopify's button is hidden; everyone else gets
+  Shopify's and `.shiprocket-headless` is hidden.
+
+### Shopify dynamic checkout button — divergence, fixed
+
+The live `templates/product.json` has the `accelerated-checkout` block
+`"disabled": true`, so no Shop Pay / GPay button appears on the PDP. This theme
+defaulted `show_dynamic_checkout` to `true`, which would have put a wallet
+button next to Fastrr's and let traffic bypass Fastrr entirely — breaking COD
+and the Shiprocket order flow. Now `false` by default and `false` in
+`templates/product.json`.
+
+### Other ported integrations
+
+- Shiprocket Eva chatbot (`snippets/sr-chatbot.liquid`)
+- Snapmint instalments, mid `7918` (inline in `layout/theme.liquid`)
+- Favicon `shopify://shop_images/Icon.jpg`
+
+## 3. Deliberately not carried over
+
+- **GoKwik** (`gokwik.liquid`, `gokwik-buy-now.liquid`, `gokwik-checkout.liquid`)
+  — excluded on request. It was already commented out in the live
+  `theme.liquid` and its `goEnable` / `mid` settings sit unused, so this changes
+  nothing that is currently running.
+- **KwikPass** (`kwikpass.liquid`, `kwikpass-add-button.liquid`) — excluded on
+  request. Unlike GoKwik, **this one is live and active**: it is the OTP /
+  one-click login. Dropping it means customers lose that path and fall back to
+  Shopify's normal account and guest flow. A decision, not an accident.
+- **Booster SEO** (`booster-seo.liquid`) — not ported. `snippets/meta-tags.liquid`
+  writes its own title, description, OG, Twitter and JSON-LD; running both would
+  duplicate every tag. Anything Booster does app-side (sitemap, alt text,
+  redirects) is unaffected.
+
+## 4. Before publishing
+
+- [ ] Reconnect the Shopify connector with full access, so the draft can be
+      render-tested (`theme_screenshot`) before go-live rather than after.
+- [ ] Confirm where Razorpay is configured: Shopify Payments, or inside Fastrr.
+- [ ] Decide on KwikPass: keep it (port it back) or drop it.
+- [ ] Ask Shiprocket support whether Fastrr needs anything re-enabled for a new
+      theme on this store. Usually no — it reads `#sellerDomain` from the page.
+- [ ] Open the preview on a real phone and put one product through to Fastrr's
+      checkout screen. Don't pay; just confirm Fastrr opens with the right cart
+      and price.
+- [ ] Check a PDP shows the Judge.me widget and the Meera pin, and that the
+      Meera pin does not collide with the mobile tab bar.
+
+## 5. Publishing, and rollback
+
+Publish from Online Store → Themes. The current theme stays in the store as an
+unpublished theme, so rollback is one click.
+
+Immediately after publishing:
+
+- [ ] Re-open Theme settings → App embeds and confirm Judge.me and Meera are
+      both toggled on. The entries were written by hand using the app-block
+      UUIDs from the live theme; if either app has shipped a new block version
+      since, Shopify may ignore a stale UUID. Toggling in the editor rewrites it
+      correctly.
+- [ ] Place one real order end to end.
+- [ ] Watch orders for the first hour.
+
+## 6. Still open (UI only, not function)
+
+- Instagram handle never supplied; tiles are placeholders at 1080×1350.
+- Hero, promo card, shoppable-image and press-logo photography are placeholders.
+- "Exclusive designs" still points at `shop` and duplicates Best sellers / New in.
+- Free shipping threshold is ₹999 against an AOV of ₹1,754 — a margin decision.
+- Zero reviews across 4,175 orders: Judge.me review *requests* are not switched
+  on. Worth fixing regardless of the theme.
+
+## 7. Incidental fix
+
+The live theme references `custom-hopits.css` and `custom-hopits.js`, neither of
+which exists in it — two 404s on every page load today. Not carried over, so
+publishing removes them.

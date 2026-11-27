@@ -170,6 +170,58 @@ Immediately after publishing:
   on. This is why no review widget shows on either theme. Worth fixing
   regardless of the theme — it is the single cheapest conversion win available.
 
+## 8a. Shoppable video
+
+Added after the go-live audit, so it needs its own checks.
+
+**Where the videos live.** A new product metafield, `custom.shoppable_video`
+(file_reference, videos only), matching the existing `custom.a_plus_1..3`
+pattern. This was the one store-side change: an additive metafield definition,
+nothing existing was touched. Keeping the clip on the product means the
+homepage rail and the product page cannot drift apart, and the link, title and
+price come straight from the product.
+
+**Homepage.** A "Shoppable video" section with product blocks. 2.2 cards on a
+phone, 5 on desktop. Products without a reel are skipped, so the rail can be
+set up before every clip is uploaded. Tapping a card opens a full-screen
+vertical viewer: scroll-snap, one clip per screen, product image, title and
+price pinned over the video, muted autoplay with a mute toggle.
+
+**Product page.** The same clip as a "See it in motion" section, between the
+buy area and the A+ imagery, opening the same viewer.
+
+**Product description** now starts collapsed, which is what shortens the page
+enough to reach the A+ imagery and the video without a long scroll. It is a
+block setting if that ever needs reversing.
+
+### Placeholder content to replace
+
+Five products were given a reel so the feature could be verified. The clips
+came from videos already in Content → Files, **not** from footage chosen for
+these products, so they should be swapped for the real thing:
+
+- `trotter-peach-butterfly-ballerinas`
+- `surge-flutter-by-kicks-sports-shoes-for-girls`
+- `explorer-wings-of-gold-loafers`
+- `beige-butterfly-ballerinas-flat`
+- `gardenia-beige-floral-ballerinas`
+
+To add a reel to any other product: upload a vertical clip to Content → Files,
+set that product's **Shoppable video** metafield to it, then add a block to the
+homepage section. Nothing else is needed.
+
+### What was and was not verified
+
+Verified: both breakpoints render; the viewer opens on the reel that was
+tapped rather than the first; slides build with the right titles, prices and a
+"Sold out" CTA where the product is unavailable; body scroll locks and
+releases; Escape closes; the mute toggle flips; no JS errors. The interaction
+was driven in a browser against a local harness, since this container cannot
+reach the storefront.
+
+Not verified: actual video playback from Shopify's CDN, and autoplay behaviour
+on a real iOS device. Worth one pass on a phone before publishing.
+
 ## 9. Apps left installed
 
 Removing KwikPass and Meera from this theme stops them rendering, but both apps

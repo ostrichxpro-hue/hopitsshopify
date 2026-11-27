@@ -1101,10 +1101,6 @@
     var muted = true;
     var observer = null;
 
-    function videoAt(i) {
-      return slides[i] ? slides[i].querySelector('video') : null;
-    }
-
     function hydrate(i) {
       var slide = slides[i];
       if (!slide || slide.dataset.hydrated === 'true') return;
@@ -1208,7 +1204,7 @@
 
     function setMuted(next) {
       muted = next;
-      var v = videoAt(current);
+      var v = slides[current] ? slides[current].querySelector('video') : null;
       if (v) v.muted = muted;
       var btn = root && root.querySelector('[data-reel-mute]');
       if (btn) {

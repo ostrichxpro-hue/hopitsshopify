@@ -481,6 +481,15 @@ textarea.field__input { min-height: 12rem; resize: vertical; }
   font-weight: 400;
   text-decoration: line-through;
 }
+.price__compare-label {
+  /* inline-block stops the parent's line-through propagating onto the label,
+     so "MRP" stays legible and only the amount is struck. */
+  display: inline-block;
+  margin-right: 0.35em;
+  font-size: 0.85em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
 .price__save {
   font-size: 1.25rem;
   font-weight: 600;

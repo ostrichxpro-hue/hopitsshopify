@@ -37,7 +37,7 @@
   </span>
 
   {%- if on_sale -%}
-    <s class="price__compare">{{ compare_at | money }}</s>
+    <s class="price__compare"><span class="price__compare-label">{{ 'products.product.mrp' | t }}</span>{{ compare_at | money }}</s>
     {%- if show_save -%}
       {%- assign saved = compare_at | minus: price -%}
       {%- assign pct = saved | times: 100 | divided_by: compare_at -%}

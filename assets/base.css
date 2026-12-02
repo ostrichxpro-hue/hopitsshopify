@@ -3455,7 +3455,30 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
     position: static;
     transform: none;
     justify-content: center;
-    margin: 0 0 2.4rem;
+    margin: 0 0 1.6rem;
+  }
+
+  /* The block under the photo was costing almost as much height as the photo
+     itself, which pushed the first product row well below the fold. The two
+     calls to action sit side by side instead of stacking, and the vertical
+     rhythm around them tightens to match. */
+  .hero-x--m-below .hero-x__inner { padding-block: 2rem 2.4rem; }
+  .hero-x--m-below .hero__eyebrow { margin-bottom: 0.8rem; }
+  .hero-x--m-below .hero-x__title { margin-bottom: 0.8rem; }
+  .hero-x--m-below .hero-x__text { margin-bottom: 1.6rem; }
+
+  .hero-x--m-below .hero-x__buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  /* A 13rem basis fits both on one line at 390px and lets them fall back to
+     stacking on a narrower screen, or if the labels are ever made longer,
+     rather than squeezing the text into two lines inside each button. */
+  .hero-x--m-below .hero-x__buttons .button {
+    flex: 1 1 13rem;
+    min-height: 4.8rem;
+    padding-inline: 1.2rem;
   }
 
   /* Overlay on a phone: pin the content low so the top of the shot shows. */

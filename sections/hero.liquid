@@ -8,10 +8,19 @@
 {%- liquid
   assign layout = section.settings.layout | default: 'overlay'
   assign height = section.settings.height | default: 'medium'
+
+  comment
+    The phone layouts that put copy over the photo only make sense when there
+    is a full-bleed photo to put it on, so a split hero always stacks.
+  endcomment
+  assign mobile_layout = section.settings.mobile_layout | default: 'hybrid'
+  if layout != 'overlay'
+    assign mobile_layout = 'below'
+  endif
 -%}
 
 <div
-  class="hero-x hero-x--{{ layout }} hero-x--h-{{ height }} hero-x--m-{{ section.settings.mobile_layout | default: 'below' }}"
+  class="hero-x hero-x--{{ layout }} hero-x--h-{{ height }} hero-x--m-{{ mobile_layout }}"
   data-slideshow
   data-autoplay="{{ section.settings.autoplay }}"
   data-speed="{{ section.settings.speed }}"
@@ -24,9 +33,11 @@
       if block.settings.image != blank or block.settings.image_mobile != blank
         assign has_image = true
       endif
+      assign m_pos = block.settings.mobile_content_position | default: 'bottom-left'
+      assign m_badge = block.settings.mobile_badge_position | default: 'top-left'
     -%}
     <div
-      class="hero-x__slide hero-x__slide--{{ tone }}{% if forloop.first %} is-active{% endif %}"
+      class="hero-x__slide hero-x__slide--{{ tone }} hero-x__slide--mpos-{{ m_pos }} hero-x__slide--mbadge-{{ m_badge }}{% if forloop.first %} is-active{% endif %}"
       data-slide
       {{ block.shopify_attributes }}
     >
@@ -84,13 +95,20 @@
             </span>
           {%- endif -%}
 
-          {%- if block.settings.heading != blank -%}
-            <h2 class="hero-x__title h1">{{ block.settings.heading }}</h2>
-          {%- endif -%}
+          {%- comment -%}
+            Heading and body travel together so the phone layouts can place
+            them over the photo as one block. display:contents everywhere else,
+            so this wrapper changes nothing on a wide screen.
+          {%- endcomment -%}
+          <div class="hero-x__copy">
+            {%- if block.settings.heading != blank -%}
+              <h2 class="hero-x__title h1">{{ block.settings.heading }}</h2>
+            {%- endif -%}
 
-          {%- if block.settings.text != blank -%}
-            <p class="hero-x__text">{{ block.settings.text | escape }}</p>
-          {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="hero-x__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
 
           <div class="hero__buttons hero-x__buttons">
             {%- if block.settings.button_label != blank -%}
@@ -198,10 +216,11 @@
       "label": "On phones",
       "info": "Overlaying a tall block of text hides the photo on a narrow screen.",
       "options": [
-        { "value": "below", "label": "Image on top, content beneath" },
-        { "value": "overlay", "label": "Content over the image" }
+        { "value": "hybrid", "label": "Text on the image, buttons beneath" },
+        { "value": "below", "label": "Image on top, everything beneath" },
+        { "value": "overlay", "label": "Everything over the image" }
       ],
-      "default": "below"
+      "default": "hybrid"
     },
     {
       "type": "select",
@@ -254,6 +273,31 @@
             { "value": "right", "label": "Right" }
           ],
           "default": "left"
+        },
+        {
+          "type": "select",
+          "id": "mobile_content_position",
+          "label": "Text position on phones",
+          "info": "Used by the \"Text on the image\" phone layout. Put it clear of the subject of the photo.",
+          "options": [
+            { "value": "top-left", "label": "Top left" },
+            { "value": "top-center", "label": "Top centre" },
+            { "value": "top-right", "label": "Top right" },
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom centre" },
+            { "value": "bottom-right", "label": "Bottom right" }
+          ],
+          "default": "bottom-left"
+        },
+        {
+          "type": "select",
+          "id": "mobile_badge_position",
+          "label": "Badge corner on phones",
+          "options": [
+            { "value": "top-left", "label": "Top left" },
+            { "value": "top-right", "label": "Top right" }
+          ],
+          "default": "top-left"
         },
         {
           "type": "select",

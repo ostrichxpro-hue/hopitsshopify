@@ -3072,6 +3072,7 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
   margin-bottom: 2.8rem;
   font-size: 1.75rem;
 }
+.hero-x__copy { display: contents; }
 .hero-x__buttons { margin-top: 0; }
 .hero-x__stats { border-top: 1px solid rgba(var(--hp-ink-rgb), 0.16); }
 
@@ -3479,6 +3480,170 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
     flex: 1 1 13rem;
     min-height: 4.8rem;
     padding-inline: 1.2rem;
+  }
+
+  /* ------------------------------------------------------------------
+     Hybrid: copy over the photo, buttons beneath.
+
+     The copy costs no page height at all here, which is the whole point —
+     the stacked version spent ~280px below the image restating what the
+     photo already says. Laying the slide out as a grid lets the badge, the
+     copy and the photo share one cell while the buttons get their own row.
+     display:contents on the two wrappers promotes their children to grid
+     items without touching the markup any other breakpoint relies on.
+     ------------------------------------------------------------------ */
+  .hero-x--m-hybrid .hero-x__slide.is-active {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  .hero-x--m-hybrid .hero-x__inner,
+  .hero-x--m-hybrid .hero-x__content { display: contents; }
+
+  .hero-x--m-hybrid .hero-x__bg {
+    grid-area: 1 / 1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .hero-x--m-hybrid .hero-x__bg--empty { display: block; }
+
+  .hero-x--m-hybrid .hero-x__scrim {
+    grid-area: 1 / 1;
+    position: relative;
+    inset: auto;
+    display: block;
+  }
+  /* The gradient darkens the half the copy sits in and leaves the rest of
+     the photograph alone. */
+  .hero-x--m-hybrid .hero-x__slide--mpos-bottom-left .hero-x__scrim,
+  .hero-x--m-hybrid .hero-x__slide--mpos-bottom-center .hero-x__scrim,
+  .hero-x--m-hybrid .hero-x__slide--mpos-bottom-right .hero-x__scrim {
+    background: linear-gradient(to top, rgba(0, 0, 0, var(--scrim, 0.35)) 0%, rgba(0, 0, 0, 0) 62%);
+  }
+  .hero-x--m-hybrid .hero-x__slide--mpos-top-left .hero-x__scrim,
+  .hero-x--m-hybrid .hero-x__slide--mpos-top-center .hero-x__scrim,
+  .hero-x--m-hybrid .hero-x__slide--mpos-top-right .hero-x__scrim {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, var(--scrim, 0.35)) 0%, rgba(0, 0, 0, 0) 62%);
+  }
+  .hero-x--m-hybrid .hero-x__slide--dark .hero-x__scrim {
+    --scrim-ink: 255, 255, 255;
+  }
+  .hero-x--m-hybrid .hero-x__slide--dark.hero-x__slide--mpos-bottom-left .hero-x__scrim,
+  .hero-x--m-hybrid .hero-x__slide--dark.hero-x__slide--mpos-bottom-center .hero-x__scrim,
+  .hero-x--m-hybrid .hero-x__slide--dark.hero-x__slide--mpos-bottom-right .hero-x__scrim {
+    background: linear-gradient(to top, rgba(255, 255, 255, var(--scrim, 0.35)) 0%, rgba(255, 255, 255, 0) 62%);
+  }
+  .hero-x--m-hybrid .hero-x__slide--dark.hero-x__slide--mpos-top-left .hero-x__scrim,
+  .hero-x--m-hybrid .hero-x__slide--dark.hero-x__slide--mpos-top-center .hero-x__scrim,
+  .hero-x--m-hybrid .hero-x__slide--dark.hero-x__slide--mpos-top-right .hero-x__scrim {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, var(--scrim, 0.35)) 0%, rgba(255, 255, 255, 0) 62%);
+  }
+
+  /* Badge pinned to a corner of the photo. */
+  .hero-x--m-hybrid .hero__eyebrow {
+    grid-area: 1 / 1;
+    align-self: start;
+    margin: 1.2rem;
+    z-index: 3;
+  }
+  .hero-x--m-hybrid .hero-x__slide--mbadge-top-left .hero__eyebrow { justify-self: start; }
+  .hero-x--m-hybrid .hero-x__slide--mbadge-top-right .hero__eyebrow { justify-self: end; }
+
+  /* Copy block, placed clear of whatever the photo's subject is. It stays a
+     real box here rather than display:contents, so heading and body move as
+     one and their spacing comes from normal flow instead of hand-tuned
+     offsets that break the moment a heading wraps to another line. */
+  .hero-x--m-hybrid .hero-x__copy {
+    grid-area: 1 / 1;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: min(30rem, 84%);
+    padding: 1.6rem;
+  }
+  .hero-x--m-hybrid .hero-x__title {
+    margin-bottom: 0.6rem;
+    font-size: calc(3rem * var(--hp-heading-scale));
+    line-height: 1.1;
+  }
+  .hero-x--m-hybrid .hero-x__text { margin-bottom: 0; font-size: 1.45rem; }
+
+  /* Vertical half. Bottom placements clear the badge; top placements sit
+     under it, which is why the badge keeps a small inset of its own. */
+  .hero-x--m-hybrid .hero-x__slide--mpos-top-left .hero-x__copy,
+  .hero-x--m-hybrid .hero-x__slide--mpos-top-center .hero-x__copy,
+  .hero-x--m-hybrid .hero-x__slide--mpos-top-right .hero-x__copy {
+    align-self: start;
+    padding-top: 5.6rem;
+  }
+  .hero-x--m-hybrid .hero-x__slide--mpos-bottom-left .hero-x__copy,
+  .hero-x--m-hybrid .hero-x__slide--mpos-bottom-center .hero-x__copy,
+  .hero-x--m-hybrid .hero-x__slide--mpos-bottom-right .hero-x__copy {
+    align-self: end;
+    padding-bottom: 2rem;
+  }
+
+  /* Horizontal side. Matched on the full --mpos- token, because the badge
+     carries its own -left / -right class on the same element. */
+  .hero-x--m-hybrid [class*="--mpos-top-left"] .hero-x__copy,
+  .hero-x--m-hybrid [class*="--mpos-bottom-left"] .hero-x__copy {
+    justify-self: start;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .hero-x--m-hybrid [class*="--mpos-top-center"] .hero-x__copy,
+  .hero-x--m-hybrid [class*="--mpos-bottom-center"] .hero-x__copy {
+    justify-self: center;
+    text-align: center;
+    align-items: center;
+  }
+  .hero-x--m-hybrid [class*="--mpos-top-right"] .hero-x__copy,
+  .hero-x--m-hybrid [class*="--mpos-bottom-right"] .hero-x__copy {
+    justify-self: end;
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  /* A scrim can be set to zero opacity, so the type carries its own
+     insurance against a bright photograph. */
+  .hero-x--m-hybrid .hero-x__slide--light .hero-x__title,
+  .hero-x--m-hybrid .hero-x__slide--light .hero-x__text {
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Buttons get their own row under the photo: Find my size on the left,
+     the primary call to action on the right. Reversing the row rather than
+     the markup keeps the primary action first for keyboard and screen
+     reader users. */
+  .hero-x--m-hybrid .hero-x__buttons {
+    grid-area: 2 / 1;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.4rem 1.6rem 0;
+  }
+  .hero-x--m-hybrid .hero-x__buttons .button {
+    flex: 1 1 13rem;
+    min-height: 4.8rem;
+    padding-inline: 1.2rem;
+  }
+  .hero-x--m-hybrid .hero-x__stats { grid-area: 3 / 1; padding: 0 1.6rem; }
+
+  /* Below the photo the page is white, so the outline button needs ink. */
+  .hero-x--m-hybrid .button--light {
+    --button-bg: transparent;
+    --button-fg: var(--hp-ink);
+    border-color: var(--hp-ink);
+  }
+
+  .hero-x--m-hybrid .slideshow__dots {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin: 1.4rem 0 0;
   }
 
   /* Overlay on a phone: pin the content low so the top of the shot shows. */

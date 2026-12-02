@@ -17,7 +17,9 @@
             "text_color": "light",
             "overlay_opacity": 40,
             "focal_x": 70,
-            "focal_y": 50
+            "focal_y": 50,
+            "mobile_content_position": "bottom-left",
+            "mobile_badge_position": "top-right"
           }
         },
         "slide_2": {
@@ -34,7 +36,9 @@
             "text_color": "light",
             "overlay_opacity": 40,
             "focal_x": 30,
-            "focal_y": 50
+            "focal_y": 50,
+            "mobile_content_position": "bottom-right",
+            "mobile_badge_position": "top-left"
           }
         }
       },
@@ -54,7 +58,7 @@
         "stat_3_label": "Easy size exchange",
         "layout": "overlay",
         "height": "large",
-        "mobile_layout": "below"
+        "mobile_layout": "hybrid"
       }
     },
     "usp_bar": {

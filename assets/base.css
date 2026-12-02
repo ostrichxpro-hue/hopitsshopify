@@ -3614,6 +3614,18 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
     text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
   }
 
+  /* With no photo uploaded the slide falls back to a pale gradient, and
+     light type on it is unreadable. :has() lets the copy follow the frame it
+     is actually sitting on rather than the slide's configured tone. */
+  .hero-x--m-hybrid .hero-x__slide:has(.hero-x__bg--empty) .hero-x__title,
+  .hero-x--m-hybrid .hero-x__slide:has(.hero-x__bg--empty) .hero-x__text {
+    color: var(--hp-ink);
+    text-shadow: none;
+  }
+  .hero-x--m-hybrid .hero-x__slide:has(.hero-x__bg--empty) .hero-x__title em {
+    color: var(--hp-deep);
+  }
+
   /* Buttons get their own row under the photo: Find my size on the left,
      the primary call to action on the right. Reversing the row rather than
      the markup keeps the primary action first for keyboard and screen

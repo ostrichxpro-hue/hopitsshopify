@@ -85,6 +85,10 @@
     metafield, which is what the live theme uses for its "Shop by style" row.
   endcomment
   assign siblings = card_product.metafields['shopify--discovery--product_recommendation'].related_products.value
+  assign colorways_shown = false
+  if settings.card_show_colorways and siblings.size > 0
+    assign colorways_shown = true
+  endif
 -%}
 
 <div class="product-card" data-product-card data-product-id="{{ card_product.id }}">
@@ -154,7 +158,7 @@
       <span class="product-card__vendor">{{ card_product.vendor }}</span>
     {%- endif -%}
 
-    {%- if settings.card_show_colorways and siblings.size > 0 -%}
+    {%- if colorways_shown -%}
       <div class="colorways" aria-label="{{ 'products.product.other_colours' | t }}">
         <span class="colorways__item colorways__item--current" aria-current="true">
           <img src="{{ card_product.featured_media | image_url: width: 120 }}" alt="" loading="lazy" width="40" height="40">
@@ -178,7 +182,11 @@
 
     {% render 'price', product: card_product, use_variant: false %}
 
-    {%- if settings.card_show_swatches and color_index > -1 -%}
+    {%- comment -%}
+      Swatch dots and colourway thumbnails carry the same information, so the
+      dots stand down wherever the thumbnails rendered.
+    {%- endcomment -%}
+    {%- if settings.card_show_swatches and color_index > -1 and colorways_shown == false -%}
       {%- assign color_option = card_product.options_with_values[color_index] -%}
       {%- if color_option.values.size > 1 -%}
         <div class="swatch-row" aria-label="{{ color_option.name }}">

@@ -233,18 +233,9 @@
         "id": "card_shadow",
         "label": "t:settings.shape.card_shadow",
         "options": [
-          {
-            "value": "none",
-            "label": "t:settings.shape.shadow_none"
-          },
-          {
-            "value": "soft",
-            "label": "t:settings.shape.shadow_soft"
-          },
-          {
-            "value": "pop",
-            "label": "t:settings.shape.shadow_pop"
-          }
+          { "value": "none", "label": "t:settings.shape.shadow_none" },
+          { "value": "soft", "label": "t:settings.shape.shadow_soft" },
+          { "value": "pop", "label": "t:settings.shape.shadow_pop" }
         ],
         "default": "soft"
       },
@@ -265,18 +256,9 @@
         "id": "card_image_ratio",
         "label": "t:settings.product_card.image_ratio",
         "options": [
-          {
-            "value": "square",
-            "label": "t:settings.product_card.ratio_square"
-          },
-          {
-            "value": "portrait",
-            "label": "t:settings.product_card.ratio_portrait"
-          },
-          {
-            "value": "landscape",
-            "label": "t:settings.product_card.ratio_landscape"
-          }
+          { "value": "square", "label": "t:settings.product_card.ratio_square" },
+          { "value": "portrait", "label": "t:settings.product_card.ratio_portrait" },
+          { "value": "landscape", "label": "t:settings.product_card.ratio_landscape" }
         ],
         "default": "square"
       },
@@ -303,7 +285,7 @@
         "type": "checkbox",
         "id": "card_show_colorways",
         "label": "Show other colourways on cards",
-        "info": "Uses the related products set by Shopify's Search & Discovery app. Adds image requests on long collection pages.",
+        "info": "Uses the related products set by Shopify's Search and Discovery app. Adds image requests on long collection pages.",
         "default": true
       },
       {
@@ -350,14 +332,8 @@
         "id": "cart_type",
         "label": "t:settings.cart.type",
         "options": [
-          {
-            "value": "drawer",
-            "label": "t:settings.cart.type_drawer"
-          },
-          {
-            "value": "page",
-            "label": "t:settings.cart.type_page"
-          }
+          { "value": "drawer", "label": "t:settings.cart.type_drawer" },
+          { "value": "page", "label": "t:settings.cart.type_page" }
         ],
         "default": "drawer"
       },
@@ -420,21 +396,9 @@
         "label": "Instagram",
         "info": "https://instagram.com/shophopits"
       },
-      {
-        "type": "text",
-        "id": "social_facebook",
-        "label": "Facebook"
-      },
-      {
-        "type": "text",
-        "id": "social_youtube",
-        "label": "YouTube"
-      },
-      {
-        "type": "text",
-        "id": "social_pinterest",
-        "label": "Pinterest"
-      },
+      { "type": "text", "id": "social_facebook", "label": "Facebook" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest" },
       {
         "type": "header",
         "content": "t:settings.social.support"
@@ -457,17 +421,8 @@
         "label": "t:settings.social.whatsapp_float",
         "default": true
       },
-      {
-        "type": "text",
-        "id": "support_phone",
-        "label": "t:settings.social.phone"
-      },
-      {
-        "type": "text",
-        "id": "support_email",
-        "label": "t:settings.social.email",
-        "default": "support@hopits.in"
-      }
+      { "type": "text", "id": "support_phone", "label": "t:settings.social.phone" },
+      { "type": "text", "id": "support_email", "label": "t:settings.social.email", "default": "support@hopits.in" }
     ]
   },
   {

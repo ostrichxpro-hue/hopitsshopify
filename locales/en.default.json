@@ -106,7 +106,10 @@
       },
       "no_products": "No products match these filters yet.",
       "show_more": "Show more",
-      "show_less": "Show less"
+      "show_less": "Show less",
+      "in_stock_only": "In stock only",
+      "show_more_count": "+ {{ count }} more",
+      "filters": "Filters"
     },
     "reels": {
       "play_for": "Play video for {{ title }}",

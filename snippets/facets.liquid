@@ -19,14 +19,22 @@
       <input type="hidden" name="options[prefix]" value="last">
     {%- endunless -%}
 
-    <div class="facets__bar" style="display:flex;justify-content:space-between;align-items:center">
+    <div class="facets__head">
       <strong>{{ 'products.facets.filter_by' | t }}</strong>
-      <button type="button" class="header__icon" data-panel-close="FacetPanel" aria-label="{{ 'general.accessibility.close' | t }}" style="display:none">
+      <button type="button" class="header__icon facets__close" data-panel-close="FacetPanel" aria-label="{{ 'general.accessibility.close' | t }}">
         {% render 'icon', icon: 'close' %}
       </button>
     </div>
 
     {%- for filter in results.filters -%}
+      {%- comment -%}
+        Availability is rendered as a switch in the toolbar above the grid,
+        so it is skipped here rather than offered twice with two states to
+        keep in step.
+      {%- endcomment -%}
+      {%- if filter.type == 'boolean' and filter.param_name contains 'availability' -%}
+        {%- continue -%}
+      {%- endif -%}
       {%- assign open = true -%}
       {%- if forloop.index > 3 %}{% assign open = false %}{% endif -%}
       <div class="facet">
@@ -38,13 +46,14 @@
           aria-controls="Facet-{{ forloop.index }}"
         >
           <span>{{ filter.label | escape }}</span>
-          {% render 'icon', icon: 'chevron-down' %}
+          <span class="facet__chev">{% render 'icon', icon: 'chevron-down' %}</span>
         </button>
 
         <div class="facet__panel" id="Facet-{{ forloop.index }}" {% unless open %}hidden{% endunless %}>
           {%- case filter.type -%}
             {%- when 'list', 'boolean' -%}
               {%- for value in filter.values -%}
+                {%- if forloop.index == 7 -%}<div class="facet__rest">{%- endif -%}
                 <label class="facet__option{% if value.count == 0 and value.active == false %} facet__option--disabled{% endif %}">
                   <input
                     type="checkbox"
@@ -56,7 +65,14 @@
                   <span>{{ value.label | escape }}</span>
                   <span class="facet__option-count">{{ value.count }}</span>
                 </label>
+                {%- if forloop.last and forloop.length > 6 -%}</div>{%- endif -%}
               {%- endfor -%}
+              {%- if filter.values.size > 6 -%}
+                {%- assign rest = filter.values.size | minus: 6 -%}
+                <button type="button" class="facet__more" data-facet-more data-label="{{ 'products.facets.show_more_count' | t: count: rest }}">
+                  {{ 'products.facets.show_more_count' | t: count: rest }}
+                </button>
+              {%- endif -%}
 
             {%- when 'price_range' -%}
               <div class="size-finder__row" style="padding:0;background:none">
@@ -98,21 +114,6 @@
         </div>
       </div>
     {%- endfor -%}
-
-    {%- if enable_sorting -%}
-      <div class="facet">
-        <div class="field mt-4">
-          <label class="field__label" for="SortBy">{{ 'products.facets.sort_by' | t }}</label>
-          <select name="sort_by" id="SortBy" class="field__input">
-            {%- for option in results.sort_options -%}
-              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
-                {{ option.name | escape }}
-              </option>
-            {%- endfor -%}
-          </select>
-        </div>
-      </div>
-    {%- endif -%}
 
     <noscript>
       <button type="submit" class="button button--primary button--full mt-4">

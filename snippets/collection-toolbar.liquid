@@ -1,0 +1,56 @@
+{%- comment -%}
+  The bar above the grid: how many products, an in-stock switch and sorting.
+
+  The switch and the select sit outside the filter form but are associated
+  with it through the HTML form attribute, so FormData still picks them up.
+  A change event does not bubble across that association, which is why they
+  carry data-facet-external for the Facets controller to listen for.
+
+  Accepts: results (collection or search), enable_sorting (bool)
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign stock_filter = nil
+  for filter in results.filters
+    if filter.type == 'boolean' and filter.param_name contains 'availability'
+      assign stock_filter = filter
+    endif
+  endfor
+-%}
+
+<div class="toolbar">
+  <span class="toolbar__count" data-facet-count>
+    {{ 'products.facets.product_count' | t: count: results.products_count }}
+  </span>
+
+  <div class="toolbar__controls">
+    {%- if stock_filter -%}
+      {%- assign in_stock = stock_filter.true_value -%}
+      <label class="switch">
+        <input
+          type="checkbox"
+          name="{{ in_stock.param_name }}"
+          value="{{ in_stock.value }}"
+          form="FacetPanel"
+          data-facet-external
+          {% if in_stock.active %}checked{% endif %}
+        >
+        <span class="switch__track" aria-hidden="true"><span class="switch__dot"></span></span>
+        <span class="switch__label">{{ 'products.facets.in_stock_only' | t }}</span>
+      </label>
+    {%- endif -%}
+
+    {%- if enable_sorting -%}
+      <label class="toolbar__sort">
+        <span class="toolbar__sort-label">{{ 'products.facets.sort_by' | t }}</span>
+        <select name="sort_by" form="FacetPanel" data-facet-external class="toolbar__select">
+          {%- for option in results.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+              {{ option.name | escape }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </label>
+    {%- endif -%}
+  </div>
+</div>

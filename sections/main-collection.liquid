@@ -32,11 +32,7 @@
       </div>
 
       <div>
-        <div class="facets__bar">
-          <span class="facets__count" data-facet-count>
-            {{ 'products.facets.product_count' | t: count: collection.products_count }}
-          </span>
-        </div>
+        {% render 'collection-toolbar', results: collection, enable_sorting: true %}
 
         {% render 'active-filters', results: collection %}
 

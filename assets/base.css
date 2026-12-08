@@ -1048,6 +1048,16 @@ body:not(.blobs-on) .blob { display: none; }
 }
 .mobile-nav__body { padding: 1.6rem 1.6rem 3.2rem; }
 
+/* --- Icon baseline --------------------------------------------------------
+   Icons come from snippets/icon.liquid as bare <svg> elements carrying a
+   viewBox and no width or height. Left unsized an SVG falls back to the
+   replaced-element default of 300x150 and, as a flex or grid child, stretches
+   to fill the line. Three separate chevrons shipped that way — the mobile
+   menu, the product page ruler and the collection filters — so the baseline
+   lives here now. Components override it with a more specific selector.
+   Shopify's placeholder_svg_tag carries its own class and is untouched. */
+.icon { width: 2rem; height: 2rem; flex: none; }
+
 /* --- Mobile menu: a browse surface, not a list of links ------------------- */
 
 .mnav-hello {
@@ -1959,8 +1969,20 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
 
 .facets { position: relative; }
 @media screen and (min-width: 990px) {
-  .facets__panel { display: block !important; position: sticky; top: 10rem; }
+  /* The filters read as one panel rather than a loose column of rules. */
+  .facets__panel {
+    display: block !important;
+    position: sticky;
+    top: 10rem;
+    padding: 0.4rem 1.6rem 1.6rem;
+    border: 1px solid var(--hp-border);
+    border-radius: var(--hp-radius-card);
+    background: var(--hp-bg);
+    max-height: calc(100vh - 12rem);
+    overflow-y: auto;
+  }
   .facets__mobile-toggle { display: none; }
+  .facets__close { display: none; }
 }
 @media screen and (max-width: 989px) {
   .facets__panel {
@@ -1975,6 +1997,92 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
     transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
   }
   .facets__panel.is-open { transform: none; }
+}
+
+.facets__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-block: 1.4rem;
+  font-family: var(--hp-font-heading);
+  font-size: 1.7rem;
+}
+.facet__chev { display: grid; place-items: center; transition: transform 0.2s ease; }
+.facet__chev .icon { width: 1.6rem; height: 1.6rem; }
+[aria-expanded='true'] .facet__chev { transform: rotate(180deg); }
+
+/* Six values, then a toggle: a colour list can run to thirty entries. */
+.facet__rest { display: none; }
+.facet__panel.is-expanded .facet__rest { display: block; }
+.facet__more {
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hp-deep);
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- Collection toolbar --------------------------------------------------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--hp-border);
+  border-radius: 999px;
+}
+.toolbar__count { font-size: 1.4rem; font-weight: 600; }
+.toolbar__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; }
+.toolbar__sort { display: flex; align-items: center; gap: 0.6rem; }
+.toolbar__sort-label { font-size: 1.35rem; color: var(--hp-ink-soft); white-space: nowrap; }
+.toolbar__select {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--hp-ink);
+  cursor: pointer;
+}
+
+.switch { display: inline-flex; align-items: center; gap: 0.8rem; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.switch__track {
+  position: relative;
+  width: 3.8rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: var(--hp-border);
+  transition: background 0.18s ease;
+}
+.switch__dot {
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s ease;
+}
+.switch input:checked + .switch__track { background: var(--hp-primary); }
+.switch input:checked + .switch__track .switch__dot { transform: translateX(1.6rem); }
+.switch input:focus-visible + .switch__track { outline: 2px solid var(--hp-deep); outline-offset: 2px; }
+.switch__label { font-size: 1.35rem; white-space: nowrap; }
+
+@media screen and (max-width: 749px) {
+  .toolbar { border-radius: var(--hp-radius-card); }
+  .toolbar__controls { width: 100%; justify-content: space-between; gap: 1rem; }
 }
 
 .facets__bar {

@@ -1329,9 +1329,18 @@
         });
     }
 
-    on(form, 'change', function () {
+    function submit() {
       var params = new URLSearchParams(new FormData(form));
       apply(window.location.pathname + '?' + params.toString());
+    }
+
+    on(form, 'change', submit);
+
+    // The toolbar's sort select and in-stock switch sit outside the form and
+    // are bound to it with the HTML form attribute. FormData reads them, but
+    // their change events never reach the form element, so listen separately.
+    document.addEventListener('change', function (e) {
+      if (e.target.closest('[data-facet-external]')) submit();
     });
 
     document.addEventListener('click', function (e) {
@@ -1345,6 +1354,16 @@
       window.location.reload();
     });
   }
+
+  /* Long value lists show six and keep the rest behind a toggle. */
+  document.addEventListener('click', function (e) {
+    var more = e.target.closest('[data-facet-more]');
+    if (!more) return;
+    var panel = more.closest('.facet__panel');
+    if (!panel) return;
+    var expanded = panel.classList.toggle('is-expanded');
+    more.textContent = expanded ? strings.showLess || 'Show less' : more.getAttribute('data-label');
+  });
 
   /* --- Sticky header shadow on scroll -------------------------------------- */
 

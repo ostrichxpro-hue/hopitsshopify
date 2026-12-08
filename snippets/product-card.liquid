@@ -66,10 +66,25 @@
     Quick add depends on the size row: without it there is nothing for the
     shopper to choose, so the two are driven by one flag.
   endcomment
+  comment
+    The size row always renders when the product has sizes, so Add to cart has
+    something to reveal. card_show_sizes decides whether it starts open; when
+    it does not, the first tap on Add to cart expands it and the second adds.
+  endcomment
   assign sizes_shown = false
-  if settings.card_show_sizes and size_index > -1 and card_product.available
+  if size_index > -1 and card_product.available
     assign sizes_shown = true
   endif
+  assign sizes_collapsed = false
+  if sizes_shown and settings.card_show_sizes == false
+    assign sizes_collapsed = true
+  endif
+
+  comment
+    Sibling colourways come from the discovery app's related_products
+    metafield, which is what the live theme uses for its "Shop by style" row.
+  endcomment
+  assign siblings = card_product.metafields['shopify--discovery--product_recommendation'].related_products.value
 -%}
 
 <div class="product-card" data-product-card data-product-id="{{ card_product.id }}">
@@ -139,6 +154,24 @@
       <span class="product-card__vendor">{{ card_product.vendor }}</span>
     {%- endif -%}
 
+    {%- if settings.card_show_colorways and siblings.size > 0 -%}
+      <div class="colorways" aria-label="{{ 'products.product.other_colours' | t }}">
+        <span class="colorways__item colorways__item--current" aria-current="true">
+          <img src="{{ card_product.featured_media | image_url: width: 120 }}" alt="" loading="lazy" width="40" height="40">
+        </span>
+        {%- for sibling in siblings limit: 3 -%}
+          {%- if sibling.featured_media -%}
+            <a href="{{ sibling.url }}" class="colorways__item" title="{{ sibling.title | escape }}">
+              <img src="{{ sibling.featured_media | image_url: width: 120 }}" alt="{{ sibling.title | escape }}" loading="lazy" width="40" height="40">
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if siblings.size > 3 -%}
+          <a href="{{ card_product.url }}" class="colorways__more">+{{ siblings.size | minus: 3 }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
     <h3 class="product-card__title">
       <a href="{{ card_product.url }}">{{ card_product.title | escape }}</a>
     </h3>
@@ -161,7 +194,11 @@
 
     <div class="product-card__footer">
       {%- if sizes_shown -%}
-        <div class="card-sizes" role="group" aria-label="{{ 'products.product.choose_size' | t }}">
+        <div
+          class="card-sizes{% if sizes_collapsed %} is-collapsed{% endif %}"
+          role="group"
+          aria-label="{{ 'products.product.choose_size' | t }}"
+        >
           {%- for variant in card_product.variants -%}
             {%- liquid
               assign show_variant = true
@@ -192,20 +229,15 @@
       {%- endif -%}
 
       {%- if quick_add and card_product.available -%}
-        {%- if sizes_shown -%}
-          <div class="quick-add">
-            <button type="button" class="button button--ink button--small button--full" data-quick-add>
-              {{ 'products.product.quick_add' | t }}
-            </button>
-          </div>
-        {%- elsif card_product.variants.size == 1 -%}
-          <div class="quick-add">
+        <div class="quick-add">
+          {%- if sizes_shown == false and card_product.variants.size == 1 -%}
             <input type="hidden" data-quick-add-variant value="{{ card_product.variants.first.id }}">
-            <button type="button" class="button button--ink button--small button--full" data-quick-add>
-              {{ 'products.product.add_to_cart' | t }}
-            </button>
-          </div>
-        {%- endif -%}
+          {%- endif -%}
+          <button type="button" class="button button--outline button--small button--full" data-quick-add>
+            {% render 'icon', icon: 'cart' %}
+            {{ 'products.product.add_to_cart' | t }}
+          </button>
+        </div>
       {%- endif -%}
     </div>
   </div>

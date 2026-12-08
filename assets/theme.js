@@ -590,8 +590,16 @@
     var variantId = variantInput && variantInput.value;
 
     if (!variantId) {
-      // No size chosen yet — nudge rather than guessing one for the shopper.
       var sizes = cardRoot && cardRoot.querySelector('.card-sizes');
+
+      // First tap on a card whose sizes are hidden opens them rather than
+      // scolding the shopper for not picking one they could not see.
+      if (sizes && sizes.classList.contains('is-collapsed')) {
+        sizes.classList.remove('is-collapsed');
+        return;
+      }
+
+      // No size chosen yet — nudge rather than guessing one for the shopper.
       if (sizes) {
         sizes.animate(
           [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }],

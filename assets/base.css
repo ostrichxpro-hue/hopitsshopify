@@ -342,12 +342,70 @@ textarea.field__input { min-height: 12rem; resize: vertical; }
   display: flex;
   flex-direction: column;
   height: 100%;
+  border-radius: var(--hp-radius-card);
+  background: var(--hp-surface);
+  overflow: hidden;
 }
 .product-card__media-wrap {
   position: relative;
   border-radius: var(--hp-radius-card);
   overflow: hidden;
   background: var(--hp-image-bg);
+}
+/* The details sit on a white panel tucked under the photograph, so the card
+   reads as one object rather than an image with loose text beneath it. */
+.product-card__info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1 1 auto;
+  margin: -1.6rem 0.8rem 0.8rem;
+  padding: 1.2rem;
+  border-radius: calc(var(--hp-radius-card) - 6px);
+  background: var(--hp-bg);
+}
+
+/* Sibling colourways, as small thumbnails. */
+.colorways { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.colorways__item {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--hp-border);
+  border-radius: calc(var(--hp-radius-card) - 12px);
+  overflow: hidden;
+  background: var(--hp-image-bg);
+}
+.colorways__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.colorways__item--current { border-color: var(--hp-ink); }
+.colorways__more {
+  display: grid;
+  place-items: center;
+  min-width: 3rem;
+  height: 4rem;
+  padding-inline: 0.4rem;
+  border-radius: calc(var(--hp-radius-card) - 12px);
+  background: var(--hp-surface);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--hp-ink-soft);
+}
+
+/* Sizes stay in the markup when hidden, so Add to cart has something to
+   reveal on the first tap. */
+.card-sizes.is-collapsed { display: none; }
+
+.button--outline {
+  --button-bg: transparent;
+  --button-fg: var(--hp-ink);
+  border: 1px solid var(--hp-ink);
+}
+.button--outline .icon { width: 1.8rem; height: 1.8rem; }
+@media (hover: hover) {
+  .button--outline:hover { --button-bg: var(--hp-ink); --button-fg: #fff; }
 }
 .product-card__image { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 .product-card:hover .product-card__image { transform: scale(1.05); }

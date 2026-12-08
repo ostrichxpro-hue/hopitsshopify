@@ -88,7 +88,8 @@
       "you_may_also_like": "You may also like",
       "complete_the_look": "Pairs well with",
       "copy_code": "Copy discount code {{ code }}",
-      "code_copied": "Code copied"
+      "code_copied": "Code copied",
+      "other_colours": "Other colours"
     },
     "facets": {
       "filter_and_sort": "Filter and sort",

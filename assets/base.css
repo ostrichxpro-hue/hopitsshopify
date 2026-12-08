@@ -1141,15 +1141,18 @@ body:not(.blobs-on) .blob { display: none; }
    grid parent stretches to the line, which is what turned these chevrons
    into full-height arrows. */
 .mnav-tile__chev svg { width: 1.6rem; height: 1.6rem; }
+/* A neat inset thumbnail rather than a bled cut-out: these are lifestyle
+   photographs with their own backgrounds, so contain plus multiply left them
+   reading as pasted rectangles with hard edges. */
 .mnav-tile__img {
   position: absolute;
-  right: -0.6rem;
-  bottom: -0.6rem;
+  right: 0.8rem;
+  bottom: 0.8rem;
   z-index: 1;
-  width: 7.2rem;
-  height: 7.2rem;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: calc(var(--hp-radius-card) - 8px);
+  object-fit: cover;
   pointer-events: none;
 }
 .mnav-tile--1 { background: var(--hp-butter); }

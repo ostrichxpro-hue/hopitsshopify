@@ -51,7 +51,14 @@
   </div>
 </header>
 
-{%- comment -%} Mobile navigation drawer {%- endcomment -%}
+{%- comment -%}
+  Mobile navigation drawer.
+
+  Built as a browse surface rather than a list of links: an account card, a
+  search entry, a tile grid for the top-level menu and a help list. The tiles
+  take their photograph from the collection each link points at, so adding a
+  category to the menu needs no extra setup here.
+{%- endcomment -%}
 <div id="MobileNav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="{{ 'general.accessibility.menu' | t }}">
   <div class="mobile-nav__header">
     <strong>{{ 'sections.header.menu' | t }}</strong>
@@ -61,51 +68,148 @@
   </div>
 
   <div class="mobile-nav__body">
-    <ul class="mobile-nav__list">
-      {%- for link in section.settings.menu.links -%}
-        <li>
-          {%- if link.links.size > 0 -%}
-            <button
-              type="button"
-              class="mobile-nav__link"
-              data-mobile-submenu
-              aria-expanded="false"
-              aria-controls="MobileSub-{{ forloop.index }}"
-            >
-              <span>{{ link.title }}</span>
-              <span class="mobile-nav__toggle-icon">{% render 'icon', icon: 'chevron-down' %}</span>
-            </button>
-            <ul class="mobile-nav__sublist" id="MobileSub-{{ forloop.index }}">
-              <li><a href="{{ link.url }}"><strong>All {{ link.title | downcase }}</strong></a></li>
-              {%- for child in link.links -%}
-                <li><a href="{{ child.url }}">{{ child.title }}</a></li>
-                {%- for grandchild in child.links -%}
-                  <li><a href="{{ grandchild.url }}" style="padding-left:1.2rem">{{ grandchild.title }}</a></li>
-                {%- endfor -%}
-              {%- endfor -%}
-            </ul>
+    {%- comment -%} Account card {%- endcomment -%}
+    {%- if shop.customer_accounts_enabled -%}
+      <div class="mnav-hello">
+        <span class="mnav-hello__text">
+          {%- if customer -%}
+            <strong>{{ 'sections.header.greeting_known' | t: name: customer.first_name }}</strong>
+            <span>{{ 'sections.header.greeting_known_text' | t }}</span>
           {%- else -%}
-            <a href="{{ link.url }}" class="mobile-nav__link">
-              <span>{{ link.title }}</span>
-              {% render 'icon', icon: 'chevron-right' %}
-            </a>
+            <strong>{{ section.settings.drawer_greeting | escape }}</strong>
+            <span>{{ section.settings.drawer_greeting_text | escape }}</span>
           {%- endif -%}
-        </li>
-      {%- endfor -%}
-    </ul>
-
-    {%- if settings.enable_size_guide -%}
-      <button type="button" class="button button--secondary button--full mt-6" data-panel-open="SizeGuideModal">
-        {% render 'icon', icon: 'ruler' %}
-        {{ 'products.product.size_guide' | t }}
-      </button>
+        </span>
+        <a
+          href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+          class="button button--primary mnav-hello__cta"
+        >
+          {%- if customer -%}
+            {{ 'customer.account.title' | t }}
+          {%- else -%}
+            {{ 'sections.header.log_in' | t }}
+          {%- endif -%}
+        </a>
+      </div>
     {%- endif -%}
 
+    {%- comment -%} Search {%- endcomment -%}
+    <button type="button" class="mnav-search" data-panel-open="SearchModal">
+      {% render 'icon', icon: 'search' %}
+      <span>{{ 'general.search.placeholder' | t }}</span>
+    </button>
+
+    {%- comment -%} Shop {%- endcomment -%}
+    {%- assign shop_menu = section.settings.menu -%}
+    {%- if shop_menu.links.size > 0 -%}
+      <p class="mnav-rule"><span>{{ 'sections.collection.browse' | t }}</span></p>
+
+      <ul class="mnav-tiles">
+        {%- for link in shop_menu.links -%}
+          {%- liquid
+            assign tile_image = nil
+            if link.object.image != blank
+              assign tile_image = link.object.image
+            elsif link.object.featured_image != blank
+              assign tile_image = link.object.featured_image
+            elsif link.object.products.first != blank
+              assign tile_image = link.object.products.first.featured_image
+            endif
+            assign tone = forloop.index0 | modulo: 5 | plus: 1
+          -%}
+          <li>
+            <a href="{{ link.url }}" class="mnav-tile mnav-tile--{{ tone }}">
+              <span class="mnav-tile__label">{{ link.title }}</span>
+              <span class="mnav-tile__chev">{% render 'icon', icon: 'chevron-right' %}</span>
+              {%- if tile_image != blank -%}
+                <img
+                  class="mnav-tile__img"
+                  src="{{ tile_image | image_url: width: 300 }}"
+                  alt=""
+                  loading="lazy"
+                  width="150"
+                  height="150"
+                >
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- comment -%}
+        Child links keep their place as chips under the grid, so a nested menu
+        stays reachable without turning a tile into an accordion.
+      {%- endcomment -%}
+      {%- for link in shop_menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <div class="mnav-chips">
+            <span class="mnav-chips__label">{{ link.title }}</span>
+            {%- for child in link.links -%}
+              <a href="{{ child.url }}" class="mnav-chips__item">{{ child.title }}</a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- comment -%} Account {%- endcomment -%}
     {%- if shop.customer_accounts_enabled -%}
-      <a href="{{ routes.account_url }}" class="button button--ghost mt-6">{{ 'sections.header.log_in' | t }}</a>
+      <p class="mnav-rule"><span>{{ 'customer.account.title' | t }}</span></p>
+      <div class="mnav-duo">
+        <a href="{{ routes.account_url }}" class="mnav-duo__item">
+          {% render 'icon', icon: 'user' %}
+          <span>{{ 'customer.account.details' | t }}</span>
+        </a>
+        <a href="{{ routes.account_url }}" class="mnav-duo__item">
+          {% render 'icon', icon: 'truck' %}
+          <span>{{ 'customer.orders.title' | t }}</span>
+        </a>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Help {%- endcomment -%}
+    {%- assign help_menu = section.settings.drawer_menu -%}
+    {%- if help_menu.links.size > 0 or settings.enable_size_guide -%}
+      <p class="mnav-rule"><span>{{ 'sections.header.help' | t }}</span></p>
+      <ul class="mnav-links">
+        {%- if settings.enable_size_guide -%}
+          <li>
+            <button type="button" class="mnav-links__row" data-panel-open="SizeGuideModal">
+              <span class="mnav-links__icon">{% render 'icon', icon: 'ruler' %}</span>
+              <span class="mnav-links__text">{{ 'products.product.size_guide' | t }}</span>
+              <span class="mnav-links__chev">{% render 'icon', icon: 'chevron-right' %}</span>
+            </button>
+          </li>
+        {%- endif -%}
+        {%- for link in help_menu.links -%}
+          {%- liquid
+            assign t = link.title | downcase
+            assign row_icon = 'sparkle'
+            if t contains 'track' or t contains 'order'
+              assign row_icon = 'truck'
+            elsif t contains 'return' or t contains 'exchange'
+              assign row_icon = 'return'
+            elsif t contains 'contact'
+              assign row_icon = 'whatsapp'
+            elsif t contains 'faq' or t contains 'help'
+              assign row_icon = 'asterisk'
+            elsif t contains 'size'
+              assign row_icon = 'ruler'
+            endif
+          -%}
+          <li>
+            <a href="{{ link.url }}" class="mnav-links__row">
+              <span class="mnav-links__icon">{% render 'icon', icon: row_icon %}</span>
+              <span class="mnav-links__text">{{ link.title }}</span>
+              <span class="mnav-links__chev">{% render 'icon', icon: 'chevron-right' %}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
     {%- endif -%}
   </div>
 </div>
+
 
 {%- comment -%} Search modal with predictive results {%- endcomment -%}
 <div id="SearchModal" class="search-modal" aria-hidden="true" role="dialog" aria-label="{{ 'general.search.title' | t }}">
@@ -145,14 +249,25 @@
 {
   "name": "Header",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
     {
       "type": "select",
       "id": "layout",
       "label": "Layout",
       "options": [
-        { "value": "inline", "label": "Logo left, menu centred, actions right" },
-        { "value": "stacked", "label": "Logo centred, menu on its own row" }
+        {
+          "value": "inline",
+          "label": "Logo left, menu centred, actions right"
+        },
+        {
+          "value": "stacked",
+          "label": "Logo centred, menu on its own row"
+        }
       ],
       "default": "inline"
     },
@@ -161,6 +276,29 @@
       "id": "search_links",
       "label": "Popular search links",
       "info": "Shown under the search box when it is empty."
+    },
+    {
+      "type": "header",
+      "content": "Mobile menu"
+    },
+    {
+      "type": "link_list",
+      "id": "drawer_menu",
+      "label": "Help links",
+      "info": "Shown at the bottom of the mobile menu. Footer Menu 2 already holds About, Contact, Track your order, Returns and FAQs.",
+      "default": "footer-menu-2"
+    },
+    {
+      "type": "text",
+      "id": "drawer_greeting",
+      "label": "Greeting",
+      "default": "Hey there!"
+    },
+    {
+      "type": "text",
+      "id": "drawer_greeting_text",
+      "label": "Greeting subtitle",
+      "default": "Sign in to track orders and check out faster."
     }
   ],
   "blocks": [
@@ -174,15 +312,51 @@
           "label": "Top level menu item",
           "info": "Must match a menu item exactly, e.g. Shop"
         },
-        { "type": "link_list", "id": "column_1", "label": "Column 1" },
-        { "type": "text", "id": "column_1_title", "label": "Column 1 heading" },
-        { "type": "link_list", "id": "column_2", "label": "Column 2" },
-        { "type": "text", "id": "column_2_title", "label": "Column 2 heading" },
-        { "type": "link_list", "id": "column_3", "label": "Column 3" },
-        { "type": "text", "id": "column_3_title", "label": "Column 3 heading" },
-        { "type": "image_picker", "id": "promo_image", "label": "Promo image" },
-        { "type": "text", "id": "promo_title", "label": "Promo title" },
-        { "type": "url", "id": "promo_link", "label": "Promo link" }
+        {
+          "type": "link_list",
+          "id": "column_1",
+          "label": "Column 1"
+        },
+        {
+          "type": "text",
+          "id": "column_1_title",
+          "label": "Column 1 heading"
+        },
+        {
+          "type": "link_list",
+          "id": "column_2",
+          "label": "Column 2"
+        },
+        {
+          "type": "text",
+          "id": "column_2_title",
+          "label": "Column 2 heading"
+        },
+        {
+          "type": "link_list",
+          "id": "column_3",
+          "label": "Column 3"
+        },
+        {
+          "type": "text",
+          "id": "column_3_title",
+          "label": "Column 3 heading"
+        },
+        {
+          "type": "image_picker",
+          "id": "promo_image",
+          "label": "Promo image"
+        },
+        {
+          "type": "text",
+          "id": "promo_title",
+          "label": "Promo title"
+        },
+        {
+          "type": "url",
+          "id": "promo_link",
+          "label": "Promo link"
+        }
       ]
     }
   ]

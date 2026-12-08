@@ -166,7 +166,10 @@
       },
       "account": "Account",
       "log_in": "Log in",
-      "menu": "Menu"
+      "menu": "Menu",
+      "greeting_known": "Hi {{ name }}",
+      "greeting_known_text": "Orders, addresses and saved details.",
+      "help": "Help"
     },
     "footer": {
       "follow_us": "Follow us",

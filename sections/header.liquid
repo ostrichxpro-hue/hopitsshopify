@@ -168,7 +168,17 @@
     {%- endif -%}
 
     {%- comment -%} Help {%- endcomment -%}
-    {%- assign help_menu = section.settings.drawer_menu -%}
+    {%- liquid
+      comment
+        A link_list setting cannot default to anything but Shopify's own menu
+        handles, so the fallback lives here instead: the drawer is useful from
+        the moment the theme is installed, and still takes any menu.
+      endcomment
+      assign help_menu = section.settings.drawer_menu
+      if help_menu == blank or help_menu.links.size == 0
+        assign help_menu = linklists['footer-menu-2']
+      endif
+    -%}
     {%- if help_menu.links.size > 0 or settings.enable_size_guide -%}
       <p class="mnav-rule"><span>{{ 'sections.header.help' | t }}</span></p>
       <ul class="mnav-links">
@@ -271,8 +281,7 @@
       "type": "link_list",
       "id": "drawer_menu",
       "label": "Help links",
-      "info": "Shown at the bottom of the mobile menu. Footer Menu 2 already holds About, Contact, Track your order, Returns and FAQs.",
-      "default": "footer-menu-2"
+      "info": "Shown at the bottom of the mobile menu. Leave unset to use Footer Menu 2, which already holds About, Contact, Track your order, Returns and FAQs."
     },
     { "type": "text", "id": "drawer_greeting", "label": "Greeting", "default": "Hey there!" },
     {

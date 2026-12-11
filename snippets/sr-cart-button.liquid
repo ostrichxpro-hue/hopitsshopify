@@ -1,0 +1,10 @@
+{%- comment -%}
+  Fastrr (Shiprocket) cart checkout button, written into the markup instead of
+  waiting for Shiprocket's script to inject it. The cart drawer is re-rendered
+  after every add to cart, which wiped an injected button and left India
+  shoppers with no checkout button at all. Markup copied from the live theme.
+  If Shiprocket's script has not loaded, the click falls back to Shopify checkout.
+
+  @param {string} type - 'cart' or 'mini-cart'
+{%- endcomment -%}
+<div class="shiprocket-headless" data-type="{{ type }}"><button type="button" class="sr-headless-checkout" onclick="if(window.shiprocketCheckoutEvents&&shiprocketCheckoutEvents.buyCart){shiprocketCheckoutEvents.buyCart(event)}else{window.location.href='/checkout'}"><div class="sr-d-flex flex-center"><div class="sr-d-flex full-width flex-center"><span class="sr-checkout-visible2">{{ settings.fastrr_button_text | default: 'Buy It Now' }}</span> <img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/upi_options.svg" alt="Google Pay | Phone Pay | UPI" class="sr-pl-15 sr-checkout-visible"><div class="loader5"></div><img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/right_arrow.svg" class="sr-pl-15 sr-checkout-visible1" alt="right_arrow"></div><div><span class="sr-powered-by"><img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/powered_by.svg" alt=""></span></div></div></button></div>

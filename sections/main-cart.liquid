@@ -36,7 +36,7 @@
               {{ 'cart.general.checkout' | t }}
             </button>
             {%- if settings.enable_fastrr_checkout -%}
-              <div class="shiprocket-headless" data-type="cart"></div>
+              {% render 'sr-cart-button', type: 'cart' %}
             {%- endif -%}
           </form>
 

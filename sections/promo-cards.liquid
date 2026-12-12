@@ -38,7 +38,7 @@
             assign card_tone = 'dark'
           endunless
         -%}
-        <div class="promo-card promo-card--{{ card_tone }}" {{ block.shopify_attributes }}>
+        <div class="promo-card promo-card--{{ card_tone }}{% unless has_image %} promo-card--flat promo-card--flat-{{ forloop.index0 | modulo: 4 }}{% endunless %}" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
             <img
               class="promo-card__bg"

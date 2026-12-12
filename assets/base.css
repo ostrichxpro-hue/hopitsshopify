@@ -2908,6 +2908,18 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
 }
 .promo-card:hover .promo-card__bg { transform: scale(1.05); }
 
+/* A promo card with no photo is a flat brand panel rather than a 42rem white
+   gap: the pastels carry it until real photography is uploaded, and the
+   min-height drops because there is no image to give room to. */
+.promo-card--flat { min-height: 24rem; }
+.promo-card--flat-0 { background: var(--hp-teal); }
+.promo-card--flat-1 { background: var(--hp-yellow); }
+.promo-card--flat-2 { background: var(--hp-coral); }
+.promo-card--flat-3 { background: var(--hp-grape); }
+@media screen and (max-width: 749px) {
+  .promo-card--flat { min-height: 20rem; }
+}
+
 .promo-card__scrim {
   position: absolute;
   inset: 0;

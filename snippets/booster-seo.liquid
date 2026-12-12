@@ -1,0 +1,15 @@
+{%- comment -%}
+  Placeholder for the Booster SEO app.
+
+  layout/theme.liquid carries {% include 'booster-seo' %}, copied from the
+  live theme. Booster SEO writes the real snippet into whichever theme it is
+  enabled on; it had only ever been enabled on the live theme, so on this one
+  the include could not resolve and Shopify printed
+
+    Liquid error (layout/theme line 4): Could not find asset
+    snippets/booster-seo.liquid
+
+  at the top of every page. This file renders nothing and keeps the include
+  resolvable. Enabling Booster SEO on this theme overwrites it with the real
+  thing; do not delete it while the include is in the layout.
+{%- endcomment -%}

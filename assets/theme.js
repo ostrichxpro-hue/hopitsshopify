@@ -404,7 +404,11 @@
     var bars = $$('[data-free-shipping]');
     if (!bars.length || !Hopits.freeShipping || !Hopits.freeShipping.enabled) return;
     var threshold = Hopits.freeShipping.threshold;
-    var total = cart ? cart.total_price : Number(bars[0].getAttribute('data-cart-total') || 0);
+    // cart/add returns only the added items, with no total_price, so fall back
+    // to the total the freshly rendered bar carries when the event has none.
+    var total = cart && typeof cart.total_price === 'number'
+      ? cart.total_price
+      : Number(bars[0].getAttribute('data-cart-total') || 0);
     var remaining = Math.max(0, threshold - total);
     var pct = threshold > 0 ? Math.min(100, (total / threshold) * 100) : 100;
 

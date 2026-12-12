@@ -116,49 +116,57 @@
         "t1": {
           "type": "tile",
           "settings": {
-            "collection": "sneakers"
+            "collection": "sneakers",
+            "image": "shopify://shop_images/Sneakers.png"
           }
         },
         "t2": {
           "type": "tile",
           "settings": {
-            "collection": "sandals"
+            "collection": "sandals",
+            "image": "shopify://shop_images/Sandals_f558b5b0-911f-446b-a627-40cb8d88b451.png"
           }
         },
         "t3": {
           "type": "tile",
           "settings": {
-            "collection": "ballerinas"
+            "collection": "ballerinas",
+            "image": "shopify://shop_images/Ballerinas.png"
           }
         },
         "t4": {
           "type": "tile",
           "settings": {
-            "collection": "school-shoes"
+            "collection": "school-shoes",
+            "image": "shopify://shop_images/School_Shoes.png"
           }
         },
         "t5": {
           "type": "tile",
           "settings": {
-            "collection": "waterproof-sandals"
+            "collection": "waterproof-sandals",
+            "image": "shopify://shop_images/Water_Sandals.png"
           }
         },
         "t6": {
           "type": "tile",
           "settings": {
-            "collection": "clogs-mules"
+            "collection": "clogs-mules",
+            "image": "shopify://shop_images/Mules_2aa89f5e-5d1f-43cb-9761-8ab55193ed30.png"
           }
         },
         "t7": {
           "type": "tile",
           "settings": {
-            "collection": "led-shoes"
+            "collection": "led-shoes",
+            "image": "shopify://shop_images/Led_Shoes.png"
           }
         },
         "t8": {
           "type": "tile",
           "settings": {
-            "collection": "toddlers"
+            "collection": "toddlers",
+            "image": "shopify://shop_images/Toddlers.png"
           }
         }
       },

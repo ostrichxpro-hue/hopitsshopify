@@ -3,8 +3,32 @@
   waiting for Shiprocket's script to inject it. The cart drawer is re-rendered
   after every add to cart, which wiped an injected button and left India
   shoppers with no checkout button at all. Markup copied from the live theme.
-  If Shiprocket's script has not loaded, the click falls back to Shopify checkout.
+  If Shiprocket's script has not loaded yet, the click waits up to 10 seconds
+  for it (slow mobile networks) and only then falls back to Shopify checkout,
+  so a quick tap no longer skips Fastrr.
 
   @param {string} type - 'cart' or 'mini-cart'
 {%- endcomment -%}
-<div class="shiprocket-headless" data-type="{{ type }}"><button type="button" class="sr-headless-checkout" onclick="if(window.shiprocketCheckoutEvents&&shiprocketCheckoutEvents.buyCart){shiprocketCheckoutEvents.buyCart(event)}else{window.location.href='/checkout'}"><div class="sr-d-flex flex-center"><div class="sr-d-flex full-width flex-center"><span class="sr-checkout-visible2">{{ settings.fastrr_button_text | default: 'Buy It Now' }}</span> <img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/upi_options.svg" alt="Google Pay | Phone Pay | UPI" class="sr-pl-15 sr-checkout-visible"><div class="loader5"></div><img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/right_arrow.svg" class="sr-pl-15 sr-checkout-visible1" alt="right_arrow"></div><div><span class="sr-powered-by"><img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/powered_by.svg" alt=""></span></div></div></button></div>
+<div class="shiprocket-headless" data-type="{{ type }}"><button type="button" class="sr-headless-checkout" onclick="hpFastrrBuy(event)"><div class="sr-d-flex flex-center"><div class="sr-d-flex full-width flex-center"><span class="sr-checkout-visible2">{{ settings.fastrr_button_text | default: 'Buy It Now' }}</span> <img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/upi_options.svg" alt="Google Pay | Phone Pay | UPI" class="sr-pl-15 sr-checkout-visible"><div class="loader5"></div><img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/right_arrow.svg" class="sr-pl-15 sr-checkout-visible1" alt="right_arrow"></div><div><span class="sr-powered-by"><img src="https://fastrr-boost-ui.pickrr.com/assets/images/boost_button/powered_by.svg" alt=""></span></div></div></button></div>
+<script>
+  window.hpFastrrBuy = window.hpFastrrBuy || function (event) {
+    var btn = event && event.currentTarget;
+    var ready = function () {
+      return window.shiprocketCheckoutEvents && typeof window.shiprocketCheckoutEvents.buyCart === 'function';
+    };
+    if (ready()) { window.shiprocketCheckoutEvents.buyCart(event); return; }
+    if (btn) { if (btn.dataset.hpWaiting) return; btn.dataset.hpWaiting = '1'; btn.style.opacity = '0.6'; }
+    var waited = 0;
+    var timer = setInterval(function () {
+      waited += 200;
+      if (ready()) {
+        clearInterval(timer);
+        if (btn) { delete btn.dataset.hpWaiting; btn.style.opacity = ''; }
+        window.shiprocketCheckoutEvents.buyCart(event);
+      } else if (waited >= 10000) {
+        clearInterval(timer);
+        window.location.href = '/checkout';
+      }
+    }, 200);
+  };
+</script>

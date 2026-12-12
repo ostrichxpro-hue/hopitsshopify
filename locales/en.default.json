@@ -87,9 +87,9 @@
       "pincode_submit": "Check",
       "you_may_also_like": "You may also like",
       "complete_the_look": "Pairs well with",
+      "other_colours": "Other colours",
       "copy_code": "Copy discount code {{ code }}",
-      "code_copied": "Code copied",
-      "other_colours": "Other colours"
+      "code_copied": "Code copied"
     },
     "facets": {
       "filter_and_sort": "Filter and sort",
@@ -101,16 +101,16 @@
       "from": "From",
       "to": "To",
       "max_price": "The highest price is {{ price }}",
+      "in_stock_only": "In stock only",
+      "show_more_count": "+ {{ count }} more",
+      "filters": "Filters",
       "product_count": {
         "one": "{{ count }} product",
         "other": "{{ count }} products"
       },
       "no_products": "No products match these filters yet.",
       "show_more": "Show more",
-      "show_less": "Show less",
-      "in_stock_only": "In stock only",
-      "show_more_count": "+ {{ count }} more",
-      "filters": "Filters"
+      "show_less": "Show less"
     },
     "reels": {
       "play_for": "Play video for {{ title }}",

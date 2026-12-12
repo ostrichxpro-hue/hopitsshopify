@@ -51,10 +51,7 @@
         "u3",
         "u4"
       ],
-      "settings": {
-        "mobile_style": "marquee",
-        "mobile_speed": 45
-      }
+      "settings": {}
     }
   },
   "order": [

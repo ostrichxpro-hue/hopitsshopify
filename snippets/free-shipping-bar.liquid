@@ -14,14 +14,15 @@
     class="free-shipping{% if remaining <= 0 %} free-shipping--unlocked{% endif %}"
     data-free-shipping
     data-cart-total="{{ cart.total_price }}"
-    data-progress-text="{{ 'cart.general.free_shipping_progress' | t: amount: '[amount]' | escape }}"
-    data-unlocked-text="{{ 'cart.general.free_shipping_unlocked' | t | escape }}"
+    data-progress-text="{{ 'cart.general.free_shipping_progress' | t: amount: '[amount]' }}"
+    data-unlocked-text="{{ 'cart.general.free_shipping_unlocked' | t }}"
   >
     <span data-free-shipping-label>
       {%- if remaining <= 0 -%}
         {{ 'cart.general.free_shipping_unlocked' | t }}
       {%- else -%}
-        {{ 'cart.general.free_shipping_progress' | t: amount: remaining | money }}
+        {%- assign remaining_money = remaining | money -%}
+        {{ 'cart.general.free_shipping_progress' | t: amount: remaining_money }}
       {%- endif -%}
     </span>
     <div class="free-shipping__track">

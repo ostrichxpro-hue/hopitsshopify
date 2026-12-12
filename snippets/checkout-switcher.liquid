@@ -29,7 +29,7 @@
 
       var useFastrr = indiaTimezones.indexOf(tz) !== -1;
       var css = useFastrr
-        ? 'button[name="checkout"],.shopify-payment-button{display:none!important}'
+        ? 'form:has(.sr-headless-checkout) button[name="checkout"],form:has(.sr-headless-checkout) .shopify-payment-button{display:none!important}'
         : '.shiprocket-headless{display:none!important}';
 
       var style = document.createElement('style');

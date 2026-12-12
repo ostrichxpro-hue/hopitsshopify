@@ -83,6 +83,14 @@
             "text": "Cash on delivery available · UPI · Cards · Net banking"
           }
         },
+        "addons": {
+          "type": "addons",
+          "settings": {
+            "heading": "Add to your order",
+            "collection": "charms",
+            "products_to_show": 3
+          }
+        },
         "delivery": {
           "type": "delivery",
           "settings": {
@@ -93,14 +101,6 @@
             "cod_yes": "Cash on delivery available",
             "cod_no": "Prepaid orders only for this pincode",
             "invalid_text": "Enter a valid 6-digit pincode"
-          }
-        },
-        "addons": {
-          "type": "addons",
-          "settings": {
-            "heading": "Add to your order",
-            "collection": "charms",
-            "products_to_show": 3
           }
         },
         "offer": {

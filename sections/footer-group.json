@@ -1,53 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "Footer group",
   "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get 10% off your first pair",
+        "text": "New drops, sizing tips and the odd surprise. No spam, promise.",
+        "button_label": "Join the club",
+        "disclaimer": "Unsubscribe any time."
+      }
+    },
     "footer": {
       "type": "footer",
       "blocks": {
-        "company": {
-          "type": "menu",
-          "settings": {
-            "heading": "Company",
-            "menu": "footer-menu-2"
-          }
-        },
-        "collections": {
+        "shop": {
           "type": "menu",
           "settings": {
             "heading": "Shop",
             "menu": "main-menu"
           }
         },
-        "support": {
+        "help": {
           "type": "menu",
           "settings": {
-            "heading": "Support",
-            "menu": "footer"
+            "heading": "Help",
+            "menu": "footer-menu-2"
           }
         },
-        "signup": {
-          "type": "newsletter",
+        "company": {
+          "type": "menu",
           "settings": {
-            "heading": "Join the club",
-            "text": "Sizing tips, new drops and 10% off your first pair.",
-            "legal": "<p>By subscribing you agree to our <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>"
+            "heading": "Policies",
+            "menu": "footer"
           }
         }
       },
       "block_order": [
-        "company",
-        "collections",
-        "support",
-        "signup"
+        "shop",
+        "help",
+        "company"
       ],
       "settings": {
-        "color_scheme": "surface",
         "show_payment_icons": true
       }
     }
   },
   "order": [
+    "newsletter",
     "footer"
   ]
 }

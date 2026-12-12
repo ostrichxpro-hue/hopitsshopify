@@ -3,6 +3,21 @@
   there is no third-party script, no API token to expire, and nothing blocking
   render.
 {%- endcomment -%}
+{%- comment -%}
+  The grid is merchant-uploaded, so before any photos exist it renders six empty
+  tiles under a heading. Stand the section down until at least one tile has an
+  image; adding one brings it back.
+{%- endcomment -%}
+{%- liquid
+  assign has_photo = false
+  for block in section.blocks
+    if block.settings.image != blank
+      assign has_photo = true
+      break
+    endif
+  endfor
+-%}
+{%- if has_photo -%}
 <div class="section{% if section.settings.background == 'surface' %} section--surface{% endif %}">
   {%- if section.settings.divider_top != 'none' and section.settings.divider_top != blank -%}
     {% render 'section-divider', shape: section.settings.divider_top, position: 'top', color: section.settings.divider_color %}
@@ -86,6 +101,8 @@
     {%- endif -%}
   </div>
 </div>
+
+{%- endif -%}
 
 {% schema %}
 {

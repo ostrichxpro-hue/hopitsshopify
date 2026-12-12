@@ -1600,6 +1600,11 @@ body:not(.blobs-on) .blob { display: none; }
   .split--reverse .split__media { order: 2; }
 }
 .split__media { border-radius: calc(var(--hp-radius-card) * 1.4); overflow: hidden; }
+/* A split with no image is one column, and its copy is no longer half-width. */
+@media screen and (min-width: 750px) {
+  .split--text-only { grid-template-columns: 1fr; }
+}
+.split--text-only .split__body { max-width: 72rem; }
 .split__body { max-width: 52rem; }
 
 .feature-list { display: grid; gap: 1.6rem; margin: 2.4rem 0 0; padding: 0; list-style: none; }

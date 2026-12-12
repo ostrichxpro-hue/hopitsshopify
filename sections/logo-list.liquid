@@ -1,4 +1,20 @@
 {%- comment -%}Press / partner logos. Greyscale until hover so they never outshout the brand.{%- endcomment -%}
+{%- comment -%}
+  Nothing to show until real logos are uploaded. Five blocks each falling back
+  to the word "Publication" is an empty shell, not a press strip, so the whole
+  section stands down until at least one block carries an image. Upload a logo
+  and it comes back on its own.
+{%- endcomment -%}
+{%- liquid
+  assign has_logo = false
+  for block in section.blocks
+    if block.settings.image != blank
+      assign has_logo = true
+      break
+    endif
+  endfor
+-%}
+{%- if has_logo -%}
 <div class="section section--tight{% if section.settings.background == 'surface' %} section--surface{% endif %}">
   {%- if section.settings.divider_top != 'none' and section.settings.divider_top != blank -%}
     {% render 'section-divider', shape: section.settings.divider_top, position: 'top', color: section.settings.divider_color %}
@@ -36,6 +52,8 @@
     </div>
   </div>
 </div>
+
+{%- endif -%}
 
 {% schema %}
 {

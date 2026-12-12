@@ -3,6 +3,11 @@
   product card, so it is keyboard reachable and the products stay linked for
   crawlers even before any script runs.
 {%- endcomment -%}
+{%- comment -%}
+  Without a lifestyle photo this is a grey placeholder with hotspots pinned to
+  nothing. Stand the section down until the image is set.
+{%- endcomment -%}
+{%- if section.settings.image != blank -%}
 <div class="section{% if section.settings.background == 'surface' %} section--surface{% endif %}">
   {%- if section.settings.divider_top != 'none' and section.settings.divider_top != blank -%}
     {% render 'section-divider', shape: section.settings.divider_top, position: 'top', color: section.settings.divider_color %}
@@ -76,6 +81,8 @@
     </div>
   </div>
 </div>
+
+{%- endif -%}
 
 {% schema %}
 {

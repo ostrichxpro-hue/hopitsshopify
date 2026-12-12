@@ -3,7 +3,13 @@
   {% render 'section-divider', shape: section.settings.divider_top, position: 'top', color: section.settings.divider_color %}
 {%- endif -%}
   <div class="page-width">
-    <div class="split{% if section.settings.media_position == 'right' %} split--reverse{% endif %}">
+    <div class="split{% if section.settings.media_position == 'right' %} split--reverse{% endif %}{% if section.settings.image == blank %} split--text-only{% endif %}">
+      {%- comment -%}
+        With no image the media column rendered Shopify's grey placeholder, which
+        reads as a broken image rather than a design. Drop the column instead and
+        let the copy run full width; setting an image brings the split back.
+      {%- endcomment -%}
+      {%- if section.settings.image != blank -%}
       <div class="split__media">
         {%- if section.settings.image != blank -%}
           <span class="media media--landscape">
@@ -17,10 +23,9 @@
               height="{{ section.settings.image.height }}"
             >
           </span>
-        {%- else -%}
-          <span class="media media--landscape">{{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}</span>
         {%- endif -%}
       </div>
+      {%- endif -%}
 
       <div class="split__body">
         {%- if section.settings.ring_text != blank -%}

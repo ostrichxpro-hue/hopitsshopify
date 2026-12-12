@@ -22,7 +22,23 @@
 
     <div class="promo-row promo-row--{{ section.blocks.size }}">
       {%- for block in section.blocks -%}
-        <div class="promo-card promo-card--{{ block.settings.text_color }}" {{ block.shopify_attributes }}>
+        {%- liquid
+          comment
+            text_color is chosen for the photo behind it. With no photo the card
+            falls back to a flat surface, where "light" type is near-invisible
+            and the scrim only greys it further, so an image-less card is forced
+            to dark ink and drops the scrim.
+          endcomment
+          assign has_image = false
+          if block.settings.image != blank
+            assign has_image = true
+          endif
+          assign card_tone = block.settings.text_color | default: 'light'
+          unless has_image
+            assign card_tone = 'dark'
+          endunless
+        -%}
+        <div class="promo-card promo-card--{{ card_tone }}" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
             <img
               class="promo-card__bg"
@@ -36,7 +52,7 @@
             >
           {%- endif -%}
 
-          {%- if block.settings.scrim -%}
+          {%- if block.settings.scrim and has_image -%}
             <span class="promo-card__scrim" aria-hidden="true"></span>
           {%- endif -%}
 

@@ -17,6 +17,27 @@
   if layout != 'overlay'
     assign mobile_layout = 'below'
   endif
+
+  comment
+    A slide with no photo is a flat colour panel. On its own that is a fine
+    text-only hero, but mixed into a slideshow where the other slides are
+    photographs it just reads as a missing image. So: if some slides have a
+    photo and others do not, show only the ones that do. Give every slide a
+    photo, or none, and all of them show.
+  endcomment
+  assign slides_with_image = 0
+  for block in section.blocks
+    if block.settings.image != blank or block.settings.image_mobile != blank
+      assign slides_with_image = slides_with_image | plus: 1
+    endif
+  endfor
+  assign require_image = false
+  assign dot_count = section.blocks.size
+  if slides_with_image > 0 and slides_with_image < section.blocks.size
+    assign require_image = true
+    assign dot_count = slides_with_image
+  endif
+  assign shown = 0
 -%}
 
 <div
@@ -35,9 +56,18 @@
       endif
       assign m_pos = block.settings.mobile_content_position | default: 'bottom-left'
       assign m_badge = block.settings.mobile_badge_position | default: 'top-left'
+
+      assign skip_slide = false
+      if require_image and has_image == false
+        assign skip_slide = true
+      endif
+      unless skip_slide
+        assign shown = shown | plus: 1
+      endunless
     -%}
+    {%- unless skip_slide -%}
     <div
-      class="hero-x__slide hero-x__slide--{{ tone }} hero-x__slide--mpos-{{ m_pos }} hero-x__slide--mbadge-{{ m_badge }}{% if forloop.first %} is-active{% endif %}"
+      class="hero-x__slide hero-x__slide--{{ tone }} hero-x__slide--mpos-{{ m_pos }} hero-x__slide--mbadge-{{ m_badge }}{% if shown == 1 %} is-active{% endif %}"
       data-slide
       {{ block.shopify_attributes }}
     >
@@ -178,11 +208,12 @@
         {%- endif -%}
       </div>
     </div>
+    {%- endunless -%}
   {%- endfor -%}
 
-  {%- if section.blocks.size > 1 -%}
+  {%- if dot_count > 1 -%}
     <div class="slideshow__dots">
-      {%- for block in section.blocks -%}
+      {%- for i in (1..dot_count) -%}
         <button
           type="button"
           class="slideshow__dot"

@@ -1,0 +1,7 @@
+{%- comment -%}
+  Nitro identify, ported from the old live theme. It tells Nitro which
+  signed-in customer is browsing. Renders nothing for guests.
+{%- endcomment -%}
+<!-- n-identify START -->
+{% if customer %}<script>(function(){var s=window.nitroSettings=window.nitroSettings||{},p=typeof s.ready==='function'?s.ready:null;s.ready=function(a,b,c){if(p){try{p.call(this,a,b,c)}catch(e){}}try{window.nitro.identify({{ customer.email | base64_encode | base64_encode | json }},null,null,{source:'shfp'})}catch(e){}}})();</script>{% endif %}
+<!-- n-identify END -->

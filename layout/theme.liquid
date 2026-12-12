@@ -32,6 +32,9 @@
 
     {% render 'meta-tags' %}
 
+    {%- comment -%}Nitro identify, ported from the old live theme.{%- endcomment -%}
+    {% render 'nitro-identify' %}
+
     {{ content_for_header }}
 
     {%- liquid
@@ -125,6 +128,9 @@
 
     {% sections 'header-group' %}
 
+    {%- comment -%}GoKwik KwikPass phone login, ported from the old live theme.{%- endcomment -%}
+    {% render 'kwikpass-add-button' %}
+
     <main id="MainContent" class="main-content" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
@@ -140,5 +146,6 @@
     {% render 'whatsapp-button' %}
 
     <div id="ToastRegion" class="toast-region" role="status" aria-live="polite"></div>
+    {% render 'kwikpass' %}
   </body>
 </html>

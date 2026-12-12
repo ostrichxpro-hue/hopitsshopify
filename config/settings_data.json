@@ -1,7 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
-    "favicon": "shopify://shop_images/Icon.jpg",
     "logo_width": 140,
+    "favicon": "shopify://shop_images/Icon.jpg",
     "brand_tagline": "Shoes built for little adventurers.",
     "color_ink": "#17210F",
     "color_ink_soft": "#5B6652",
@@ -15,6 +24,9 @@
     "color_coral": "#ECBAD6",
     "color_sale": "#D92D20",
     "color_success": "#3F7A2E",
+    "color_deep": "#4A7836",
+    "color_warn": "#B45309",
+    "color_star": "#C8860A",
     "color_border": "#E2E8DC",
     "font_heading": "poppins_n6",
     "font_body": "assistant_n4",
@@ -35,6 +47,7 @@
     "card_show_sizes": false,
     "size_option_names": "Size, Shoe size, UK Size, EU Size",
     "color_option_names": "Color, Colour, Shade",
+    "enable_mobile_tabbar": true,
     "cart_type": "drawer",
     "cart_show_note": true,
     "cart_free_shipping_bar": true,
@@ -51,23 +64,18 @@
     "whatsapp_float": false,
     "support_phone": "+91-8448700593",
     "support_email": "support@hopits.in",
+    "enable_fastrr_checkout": true,
+    "fastrr_button_text": "Buy it Now",
+    "enable_sr_chatbot": true,
+    "snapmint_mid": "7918",
     "enable_structured_data": true,
-    "sections": {},
     "blocks": {
       "14060646107696862457": {
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
         "settings": {}
       }
-    },
-    "color_deep": "#4A7836",
-    "color_warn": "#B45309",
-    "color_star": "#C8860A",
-    "enable_mobile_tabbar": true,
-    "enable_fastrr_checkout": true,
-    "fastrr_button_text": "Buy it Now",
-    "enable_sr_chatbot": true,
-    "snapmint_mid": "7918"
+    }
   },
   "presets": {
     "Hopits Brand": {

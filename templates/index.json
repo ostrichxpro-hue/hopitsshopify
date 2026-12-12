@@ -6,6 +6,8 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/KSN_Desktop.webp",
+            "image_mobile": "shopify://shop_images/KSN_mobile.webp",
             "eyebrow": "New season drop",
             "heading": "<p>Shoes built for <em>little adventurers</em></p>",
             "text": "Lightweight, flexible and tough enough for every puddle, playground and school run. Sizes 21 to 34.",

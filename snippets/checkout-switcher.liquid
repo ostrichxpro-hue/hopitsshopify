@@ -1,17 +1,30 @@
 {%- comment -%}
   Chooses between Shiprocket Fastrr and Shopify's native checkout.
 
-  Ported verbatim in behaviour from the live theme: Indian timezones get
-  Fastrr, everyone else gets Shopify. Reproduced rather than improved,
-  because changing which checkout a shopper sees is a business decision, not
-  a theme one.
+  Behaviour matches the live theme for the normal case: Indian timezones get
+  Fastrr and everyone else gets Shopify, with no flash of the wrong button.
 
-  One deliberate hardening: for India this hides the whole
-  .shopify-payment-button container rather than only its unbranded child, as
-  the live theme does. Shop Pay and Google Pay render as branded buttons that
-  the narrower selector misses, and either of those would take a shopper
-  straight past Fastrr. Today the dynamic checkout block is off so none render,
-  but this makes turning it on safe instead of a trap.
+  Two deliberate differences, both there to protect the sale:
+
+  1. Scope. For India this hides the checkout button and the payment-button
+     container only inside a form that actually holds a Fastrr button, rather
+     than every such button on the page as the live theme does. The live
+     selector also only catches .shopify-payment-button__button--unbranded,
+     which misses Shop Pay and Google Pay; those render as branded buttons and
+     either would take a shopper straight past Fastrr.
+
+  2. A dead man's switch. The live theme hides Shopify's checkout the moment
+     the page loads and assumes Fastrr will arrive. If Fastrr's script fails
+     to load or never initialises, the shopper is left with no Fastrr button
+     AND no Shopify button, so there is no way to pay at all. Here, if
+     shiprocketCheckoutEvents.buyCart has not appeared within 8 seconds, the
+     hiding rule is dropped and Shopify's checkout comes back, while Fastrr's
+     non-functional button is hidden. The worst case becomes a sale through
+     Shopify's checkout instead of no sale.
+
+     8 seconds is chosen to fire before the 10-second click fallback in
+     sr-cart-button.liquid, so a shopper who taps the dead button is not left
+     waiting on both timers.
 
   Worth knowing: timezone is a weak proxy for location. A customer on a VPN,
   travelling, or with a misconfigured device clock falls through to Shopify's
@@ -27,14 +40,41 @@
         tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
       } catch (e) {}
 
-      var useFastrr = indiaTimezones.indexOf(tz) !== -1;
-      var css = useFastrr
-        ? 'form:has(.sr-headless-checkout) button[name="checkout"],form:has(.sr-headless-checkout) .shopify-payment-button{display:none!important}'
-        : '.shiprocket-headless{display:none!important}';
-
       var style = document.createElement('style');
-      style.textContent = css;
       document.head.appendChild(style);
+
+      if (indiaTimezones.indexOf(tz) === -1) {
+        style.textContent = '.shiprocket-headless{display:none!important}';
+        return;
+      }
+
+      style.textContent =
+        'form:has(.sr-headless-checkout) button[name="checkout"],' +
+        'form:has(.sr-headless-checkout) .shopify-payment-button' +
+        '{display:none!important}';
+
+      function fastrrReady() {
+        var api = window.shiprocketCheckoutEvents;
+        return !!(api && typeof api.buyCart === 'function');
+      }
+
+      if (fastrrReady()) return;
+
+      var waited = 0;
+      var timer = setInterval(function () {
+        waited += 250;
+        if (fastrrReady()) {
+          clearInterval(timer);
+          return;
+        }
+        if (waited >= 8000) {
+          clearInterval(timer);
+          style.textContent = '.shiprocket-headless{display:none!important}';
+          if (window.console && console.warn) {
+            console.warn('[hopits] Fastrr did not initialise in 8s - restored Shopify checkout.');
+          }
+        }
+      }, 250);
     })();
   </script>
 {%- endif -%}

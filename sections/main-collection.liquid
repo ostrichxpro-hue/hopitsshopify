@@ -2,7 +2,7 @@
   <div class="collection-hero">
     <span class="blob blob--1"></span>
     <span class="blob blob--2"></span>
-    <div class="page-width" style="position:relative;z-index:1">
+    <div class="page-width page-width--flush" style="position:relative;z-index:1">
       {% render 'breadcrumbs' %}
       <h1 class="h1">{{ collection.title | escape }}</h1>
       {%- if collection.description != blank and section.settings.show_description -%}
@@ -12,7 +12,7 @@
   </div>
 
   {%- if section.settings.show_subcollections and linklists[collection.handle].links.size > 0 -%}
-    <div class="page-width" style="padding-top:2.4rem">
+    <div class="page-width page-width--flush" style="padding-top:2.4rem">
       <div style="display:flex;gap:.8rem;overflow-x:auto;padding-bottom:.8rem">
         {%- for link in linklists[collection.handle].links -%}
           <a href="{{ link.url }}" class="pill{% if link.current %} pill--active{% endif %}">{{ link.title }}</a>
@@ -21,7 +21,7 @@
     </div>
   {%- endif -%}
 
-  <div class="page-width">
+  <div class="page-width page-width--flush">
     <div class="collection-layout">
       <div>
         <button type="button" class="button button--secondary button--full facets__mobile-toggle" data-panel-open="FacetPanel">

@@ -67,6 +67,8 @@ p:last-child { margin-bottom: 0; }
 }
 .page-width--narrow { max-width: 78rem; }
 .page-width--wide { max-width: 160rem; }
+/* Collection pages run edge to edge so the product photography has room. */
+.page-width--flush { max-width: none; }
 
 @media screen and (min-width: 750px) {
   .page-width { padding-inline: 3.2rem; }
@@ -2025,13 +2027,21 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
 }
 @media screen and (min-width: 990px) {
   .collection-layout {
-    grid-template-columns: 26rem minmax(0, 1fr);
+    grid-template-columns: 28rem minmax(0, 1fr);
     gap: 4rem;
   }
 }
 
 .facets { position: relative; }
 @media screen and (min-width: 990px) {
+  /* The panel carries position: sticky, but it was still scrolling away. A
+     sticky element can only travel inside its containing block, and .facets is
+     a plain block whose height is its content -- the panel itself. So there was
+     nowhere to travel. The grid item above it does stretch to the row height;
+     passing that height down through .facets gives the panel the full column to
+     move in. Without this line the sticky declaration below does nothing. */
+  .facets { height: 100%; }
+
   /* The filters read as one panel rather than a loose column of rules. */
   .facets__panel {
     display: block !important;

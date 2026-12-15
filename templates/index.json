@@ -8,39 +8,39 @@
           "settings": {
             "image": "shopify://shop_images/KSN_Desktop.webp",
             "image_mobile": "shopify://shop_images/KSN_mobile.webp",
-            "eyebrow": "New season drop",
-            "heading": "<p>Shoes built for <em>little adventurers</em></p>",
-            "text": "Lightweight, flexible and tough enough for every puddle, playground and school run. Sizes 21 to 34.",
-            "button_label": "Shop all shoes",
-            "button_link": "/collections/shop",
-            "button_2_label": "Find my size",
-            "button_2_link": "",
-            "content_position": "left",
-            "text_color": "light",
-            "overlay_opacity": 40,
             "focal_x": 70,
             "focal_y": 50,
+            "content_position": "right",
             "mobile_content_position": "bottom-left",
-            "mobile_badge_position": "top-right"
+            "mobile_badge_position": "top-right",
+            "text_color": "light",
+            "overlay_opacity": 40,
+            "eyebrow": "New season drop",
+            "heading": "<p>Shoes built for <em>little adventurers</em></p>",
+            "text": "",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/glide-sneakerinas",
+            "button_2_label": "",
+            "button_2_link": ""
           }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
+            "focal_x": 30,
+            "focal_y": 50,
+            "content_position": "right",
+            "mobile_content_position": "bottom-right",
+            "mobile_badge_position": "top-left",
+            "text_color": "light",
+            "overlay_opacity": 40,
             "eyebrow": "Monsoon ready",
             "heading": "<p>SplashSteps: <em>made for puddles</em></p>",
             "text": "Waterproof sandals that rinse clean in seconds. Every splash, jump and adventure covered.",
             "button_label": "Shop SplashSteps",
             "button_link": "/collections/waterproof-sandals",
             "button_2_label": "Find my size",
-            "button_2_link": "",
-            "content_position": "right",
-            "text_color": "light",
-            "overlay_opacity": 40,
-            "focal_x": 30,
-            "focal_y": 50,
-            "mobile_content_position": "bottom-right",
-            "mobile_badge_position": "top-left"
+            "button_2_link": ""
           }
         }
       },
@@ -49,6 +49,9 @@
         "slide_2"
       ],
       "settings": {
+        "layout": "overlay",
+        "mobile_layout": "hybrid",
+        "height": "large",
         "autoplay": true,
         "speed": 6,
         "show_stats": false,
@@ -57,753 +60,196 @@
         "stat_2_value": "4.6★",
         "stat_2_label": "Average rating",
         "stat_3_value": "7 days",
-        "stat_3_label": "Easy size exchange",
-        "layout": "overlay",
-        "height": "large",
-        "mobile_layout": "hybrid"
+        "stat_3_label": "Easy size exchange"
       }
     },
     "usp_bar": {
       "type": "usp-bar",
       "blocks": {
-        "u1": {
-          "type": "usp",
-          "settings": {
-            "icon": "truck",
-            "title": "Free shipping",
-            "text": "On orders above ₹999"
-          }
-        },
-        "u2": {
-          "type": "usp",
-          "settings": {
-            "icon": "return",
-            "title": "7-day exchange",
-            "text": "Wrong size? Swap it free"
-          }
-        },
-        "u3": {
-          "type": "usp",
-          "settings": {
-            "icon": "rupee",
-            "title": "Cash on delivery",
-            "text": "Available across India"
-          }
-        },
-        "u4": {
-          "type": "usp",
-          "settings": {
-            "icon": "shield",
-            "title": "Kid-safe materials",
-            "text": "Non-toxic, skin friendly"
-          }
-        }
+        "u1": { "type": "usp", "settings": { "icon": "truck", "title": "Free shipping", "text": "On orders above ₹999" } },
+        "u2": { "type": "usp", "settings": { "icon": "return", "title": "7-day exchange", "text": "Wrong size? Swap it free" } },
+        "u3": { "type": "usp", "settings": { "icon": "rupee", "title": "Cash on delivery", "text": "Available across India" } },
+        "u4": { "type": "usp", "settings": { "icon": "shield", "title": "Kid-safe materials", "text": "Non-toxic, skin friendly" } }
       },
-      "block_order": [
-        "u1",
-        "u2",
-        "u3",
-        "u4"
-      ],
-      "settings": {
-        "mobile_style": "marquee",
-        "mobile_speed": 45
-      }
+      "block_order": ["u1", "u2", "u3", "u4"],
+      "settings": { "layout": "bar", "mobile_style": "marquee", "mobile_speed": 45, "divider_top": "none", "divider_color": "#ffffff" }
     },
     "categories": {
       "type": "collection-tiles",
       "blocks": {
-        "t1": {
-          "type": "tile",
-          "settings": {
-            "collection": "sneakers",
-            "image": "shopify://shop_images/Sneakers.png"
-          }
-        },
-        "t2": {
-          "type": "tile",
-          "settings": {
-            "collection": "sandals",
-            "image": "shopify://shop_images/Sandals_f558b5b0-911f-446b-a627-40cb8d88b451.png"
-          }
-        },
-        "t3": {
-          "type": "tile",
-          "settings": {
-            "collection": "ballerinas",
-            "image": "shopify://shop_images/Ballerinas.png"
-          }
-        },
-        "t4": {
-          "type": "tile",
-          "settings": {
-            "collection": "school-shoes",
-            "image": "shopify://shop_images/School_Shoes.png"
-          }
-        },
-        "t5": {
-          "type": "tile",
-          "settings": {
-            "collection": "waterproof-sandals",
-            "image": "shopify://shop_images/Water_Sandals.png"
-          }
-        },
-        "t6": {
-          "type": "tile",
-          "settings": {
-            "collection": "clogs-mules",
-            "image": "shopify://shop_images/Mules_2aa89f5e-5d1f-43cb-9761-8ab55193ed30.png"
-          }
-        },
-        "t7": {
-          "type": "tile",
-          "settings": {
-            "collection": "led-shoes",
-            "image": "shopify://shop_images/Led_Shoes.png"
-          }
-        },
-        "t8": {
-          "type": "tile",
-          "settings": {
-            "collection": "toddlers",
-            "image": "shopify://shop_images/Toddlers.png"
-          }
-        }
+        "t1": { "type": "tile", "settings": { "collection": "sneakers", "link": "shopify://collections/sneakers", "image": "shopify://shop_images/KSN001_Mood_Amazon.webp", "heading": "", "shape": "", "background_color": "" } },
+        "t2": { "type": "tile", "settings": { "collection": "sandals", "link": "shopify://collections/sandals", "image": "shopify://shop_images/04_7dd2bb04-4f9a-4842-98e3-2a14f9ef496a.jpg", "heading": "", "shape": "", "background_color": "" } },
+        "t3": { "type": "tile", "settings": { "collection": "ballerinas", "link": "shopify://collections/ballerinas", "image": "shopify://shop_images/NGB003_2.jpg", "heading": "", "shape": "", "background_color": "" } },
+        "t4": { "type": "tile", "settings": { "collection": "school-shoes", "link": "shopify://collections/school-shoes", "image": "shopify://shop_images/black.webp", "heading": "", "shape": "", "background_color": "" } },
+        "t5": { "type": "tile", "disabled": true, "settings": { "collection": "waterproof-sandals", "link": "shopify://collections/water-sandals", "image": "shopify://shop_images/EVL011_Amazon.webp", "heading": "", "shape": "", "background_color": "" } },
+        "t6": { "type": "tile", "settings": { "collection": "clogs-mules", "link": "shopify://collections/clogs-mules", "image": "shopify://shop_images/KMUL006_web.webp", "heading": "", "shape": "", "background_color": "" } },
+        "t7": { "type": "tile", "settings": { "collection": "led-shoes", "link": "shopify://collections/led-shoes", "image": "shopify://shop_images/KLED001_Myntra.jpg", "heading": "", "shape": "", "background_color": "" } },
+        "t8": { "type": "tile", "settings": { "collection": "toddlers", "link": "shopify://collections/flex-trek", "image": "shopify://shop_images/TVS004_Amazon.jpg", "heading": "", "shape": "", "background_color": "" } }
       },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "t6",
-        "t7",
-        "t8"
-      ],
+      "block_order": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"],
       "settings": {
         "heading": "Shop by category",
         "subheading": "From first steps to school runs — there's a Hopits pair for every day.",
         "link_label": "View all",
         "link": "/collections",
+        "tile_layout": "carousel",
+        "cards_desktop": 4.5,
+        "cards_mobile": 2.5,
         "columns": "4",
+        "tile_style": "blob",
+        "blob_shape": "arch",
         "align": "left",
         "show_counts": true,
         "background": "default",
-        "tile_style": "blob",
         "divider_top": "none",
-        "blob_shape": "arch",
-        "tile_layout": "carousel",
-        "cards_desktop": 4.5,
-        "cards_mobile": 2.5
+        "divider_color": "#ffffff"
       }
     },
     "bestsellers": {
       "type": "featured-collection",
-      "settings": {
-        "collection": "best-seller-hopits",
-        "eyebrow": "Parent favourites",
-        "heading": "Best sellers",
-        "subheading": "The pairs families keep coming back for.",
-        "link_label": "View all",
-        "products_to_show": 8,
-        "columns": "4",
-        "layout": "grid",
-        "background": "surface",
-        "divider_top": "wave",
-        "divider_color": "#FFFFFF"
-      }
+      "settings": { "collection": "best-seller-hopits", "eyebrow": "Parent favourites", "heading": "Best sellers", "subheading": "The pairs families keep coming back for.", "link_label": "View all", "products_to_show": 8, "columns": "4", "layout": "grid", "background": "surface", "divider_top": "wave", "divider_color": "#ffffff" }
+    },
+    "exclusive": {
+      "type": "tabbed-collections",
+      "blocks": { "t_main": { "type": "tab", "settings": { "collection": "shop", "label": "" } } },
+      "block_order": ["t_main"],
+      "settings": { "heading": "Exclusive designs", "subheading": "Styles you won't find anywhere else, built for how kids actually move.", "link_label": "View all", "products_to_show": 8, "background": "default", "divider_top": "none", "divider_color": "#ffffff" }
     },
     "shop_by_age": {
       "type": "shop-by-age",
       "blocks": {
-        "a1": {
-          "type": "age",
-          "settings": {
-            "collection": "toddlers",
-            "label": "Toddlers",
-            "sublabel": "Sizes 21-25"
-          }
-        },
-        "a2": {
-          "type": "age",
-          "settings": {
-            "collection": "age-1-3-years",
-            "label": "Age 1-5",
-            "sublabel": "Sizes 21-27"
-          }
-        },
-        "a3": {
-          "type": "age",
-          "settings": {
-            "collection": "age-3-9-years",
-            "label": "Age 3-9",
-            "sublabel": "Sizes 26-32"
-          }
-        },
-        "a4": {
-          "type": "age",
-          "settings": {
-            "collection": "age-9-13-year",
-            "label": "Age 9-13",
-            "sublabel": "Sizes 32-38"
-          }
-        }
+        "a1": { "type": "age", "settings": { "collection": "toddlers", "link": "shopify://collections/toddlers", "image": "shopify://shop_images/BGB003_Feet_Amazon.webp", "label": "Toddlers", "sublabel": "Sizes 21-25" } },
+        "a2": { "type": "age", "settings": { "collection": "age-1-3-years", "link": "shopify://collections/age-1-3-years", "image": "shopify://shop_images/KMUL007_web.webp", "label": "Age 1-5", "sublabel": "Sizes 21-27" } },
+        "a3": { "type": "age", "settings": { "collection": "age-3-9-years", "link": "shopify://collections/age-3-9-years", "image": "shopify://shop_images/GB025.webp", "label": "Age 3-9", "sublabel": "Sizes 26-32" } },
+        "a4": { "type": "age", "settings": { "collection": "age-9-13-year", "link": "shopify://collections/age-9-13-year", "image": "shopify://shop_images/Black_03.jpg", "label": "Age 9-13", "sublabel": "Sizes 32-38" } }
       },
-      "block_order": [
-        "a1",
-        "a2",
-        "a3",
-        "a4"
-      ],
-      "settings": {
-        "heading": "Shop by age",
-        "subheading": "Sized right for every stage. Not sure? Our size finder takes ten seconds.",
-        "background": "default",
-        "divider_top": "scallop",
-        "divider_color": "#F5F9F1"
-      }
+      "block_order": ["a1", "a2", "a3", "a4"],
+      "settings": { "heading": "Shop by age", "subheading": "Sized right for every stage. Not sure? Our size finder takes ten seconds.", "background": "default", "divider_top": "scallop", "divider_color": "#f5f9f1" }
     },
     "marquee": {
       "type": "marquee",
       "blocks": {
-        "m1": {
-          "type": "item",
-          "settings": {
-            "text": "Built for play"
-          }
-        },
-        "m2": {
-          "type": "item",
-          "settings": {
-            "text": "Sized for growing feet"
-          }
-        },
-        "m3": {
-          "type": "item",
-          "settings": {
-            "text": "Monsoon ready"
-          }
-        },
-        "m4": {
-          "type": "item",
-          "settings": {
-            "text": "Free size exchange"
-          }
-        },
-        "m5": {
-          "type": "item",
-          "settings": {
-            "text": "Made in India"
-          }
-        }
+        "m1": { "type": "item", "settings": { "text": "Built for play" } },
+        "m2": { "type": "item", "settings": { "text": "Sized for growing feet" } },
+        "m3": { "type": "item", "settings": { "text": "Monsoon ready" } },
+        "m4": { "type": "item", "settings": { "text": "Free size exchange" } },
+        "m5": { "type": "item", "settings": { "text": "Made in India" } }
       },
-      "block_order": [
-        "m1",
-        "m2",
-        "m3",
-        "m4",
-        "m5"
-      ],
-      "settings": {
-        "background_color": "#FFFFFF",
-        "item_style": "pill"
-      }
-    },
-    "story": {
-      "type": "image-with-text",
-      "blocks": {
-        "f1": {
-          "type": "feature",
-          "settings": {
-            "icon": "foot",
-            "title": "Flexible soles",
-            "text": "Bend where little feet bend, so muscles develop naturally."
-          }
-        },
-        "f2": {
-          "type": "feature",
-          "settings": {
-            "icon": "shield",
-            "title": "Tough where it counts",
-            "text": "Reinforced toes survive scooters, football and everything after."
-          }
-        },
-        "f3": {
-          "type": "feature",
-          "settings": {
-            "icon": "heart",
-            "title": "Skin-friendly linings",
-            "text": "Breathable, non-toxic materials that stay comfortable all day."
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3"
-      ],
-      "settings": {
-        "media_position": "left",
-        "eyebrow": "Why Hopits",
-        "heading": "Built for growing feet",
-        "text": "<p>Kids' feet grow roughly a centimetre every few months, and they spend most of that time running. We design every pair around both facts — light enough to move in, sturdy enough to last, and priced so outgrowing them doesn't sting.</p>",
-        "button_label": "Read our story",
-        "button_link": "/pages/about-us",
-        "background": "default",
-        "ring_text": "Built for little adventurers",
-        "divider_top": "none"
-      }
-    },
-    "new_in": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "shop",
-        "eyebrow": "Just landed",
-        "heading": "New in",
-        "subheading": "Fresh styles, first dibs.",
-        "link_label": "Shop new",
-        "products_to_show": 8,
-        "columns": "4",
-        "layout": "scroll",
-        "background": "default"
-      }
-    },
-    "testimonials": {
-      "type": "testimonials",
-      "blocks": {
-        "r1": {
-          "type": "testimonial",
-          "settings": {
-            "rating": 5,
-            "quote": "My daughter wore these every single day through monsoon season and they still look new. The size guide was spot on.",
-            "author": "Priya S.",
-            "meta": "Mum of two, Bengaluru"
-          }
-        },
-        "r2": {
-          "type": "testimonial",
-          "settings": {
-            "rating": 5,
-            "quote": "Finally school shoes that survive a full term. My son is rough on everything and these held up.",
-            "author": "Rahul M.",
-            "meta": "Dad, Pune"
-          }
-        },
-        "r3": {
-          "type": "testimonial",
-          "settings": {
-            "rating": 4,
-            "quote": "Ordered a size up on their advice and got a good eight months out of them. Exchange was painless too.",
-            "author": "Anita K.",
-            "meta": "Mum, Delhi NCR"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3"
-      ],
-      "settings": {
-        "heading": "Loved by parents",
-        "subheading": "What families tell us after a few months of wear and tear.",
-        "background": "surface",
-        "divider_top": "wave",
-        "divider_color": "#FFFFFF"
-      }
-    },
-    "faq": {
-      "type": "faq",
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "How do I pick the right size?",
-            "answer": "<p>Measure your child's foot length in centimetres and use our size finder. Add 0.5 cm of growing room — if they're between sizes, always go up.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "What if the size is wrong?",
-            "answer": "<p>Exchange it free within 7 days of delivery, as long as the shoes are unworn and in their original box. Just reach out and we'll arrange the pickup.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Do you offer cash on delivery?",
-            "answer": "<p>Yes — cash on delivery is available on most pincodes across India.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "How long does delivery take?",
-            "answer": "<p>Orders are dispatched within 24 hours. Metro cities usually receive them in 2-4 working days, and the rest of India in 4-7.</p>"
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "How should I clean them?",
-            "answer": "<p>Waterproof styles rinse under a tap and air dry. For everything else, wipe with a damp cloth and mild soap, then dry away from direct sunlight.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5"
-      ],
-      "settings": {
-        "heading": "Questions parents ask",
-        "subheading": "Still stuck? Message us on WhatsApp and we'll help you size up.",
-        "background": "default"
-      }
-    },
-    "exclusive": {
-      "type": "tabbed-collections",
-      "blocks": {
-        "t_main": {
-          "type": "tab",
-          "settings": {
-            "collection": "shop",
-            "label": ""
-          }
-        }
-      },
-      "block_order": [
-        "t_main"
-      ],
-      "settings": {
-        "heading": "Exclusive designs",
-        "subheading": "Styles you won't find anywhere else, built for how kids actually move.",
-        "link_label": "View all",
-        "products_to_show": 8,
-        "background": "default",
-        "divider_top": "none"
-      }
+      "block_order": ["m1", "m2", "m3", "m4", "m5"],
+      "settings": { "background_color": "#ffffff", "item_style": "pill", "speed": 60 }
     },
     "promos": {
       "type": "promo-cards",
       "blocks": {
-        "p1": {
-          "type": "card",
-          "settings": {
-            "eyebrow": "Rain or shine",
-            "heading": "Monsoon ready",
-            "button_label": "Shop SplashSteps",
-            "button_link": "/collections/waterproof-sandals",
-            "text_color": "light",
-            "scrim": true,
-            "button_style": "light"
-          }
-        },
-        "p2": {
-          "type": "card",
-          "settings": {
-            "eyebrow": "Back to school",
-            "heading": "Built to last a term",
-            "button_label": "Shop school shoes",
-            "button_link": "/collections/school-shoes",
-            "text_color": "dark",
-            "scrim": true,
-            "button_style": "primary"
-          }
-        },
-        "p3": {
-          "type": "card",
-          "settings": {
-            "eyebrow": "First steps",
-            "heading": "Tiny feet, big days",
-            "button_label": "Shop toddlers",
-            "button_link": "/collections/toddlers",
-            "text_color": "light",
-            "scrim": true,
-            "button_style": "light"
-          }
-        }
+        "p1": { "type": "card", "settings": { "eyebrow": "Rain or shine", "heading": "Monsoon ready", "button_label": "Shop SplashSteps", "button_link": "/collections/waterproof-sandals", "text_color": "light", "scrim": true, "button_style": "light" } },
+        "p2": { "type": "card", "settings": { "eyebrow": "Back to school", "heading": "Built to last a term", "button_label": "Shop school shoes", "button_link": "/collections/school-shoes", "text_color": "dark", "scrim": true, "button_style": "primary" } },
+        "p3": { "type": "card", "settings": { "eyebrow": "First steps", "heading": "Tiny feet, big days", "button_label": "Shop toddlers", "button_link": "/collections/toddlers", "text_color": "light", "scrim": true, "button_style": "light" } }
       },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3"
-      ],
-      "settings": {
-        "heading": "",
-        "subheading": "",
-        "background": "default",
-        "divider_top": "none"
-      }
+      "block_order": ["p1", "p2", "p3"],
+      "settings": { "heading": "", "subheading": "", "background": "default", "divider_top": "none", "divider_color": "#ffffff" }
     },
-    "shop_the_look": {
-      "type": "shoppable-image",
+    "story": {
+      "type": "image-with-text",
       "blocks": {
-        "h1": {
-          "type": "hotspot",
-          "settings": {
-            "x": 28,
-            "y": 62
-          }
-        },
-        "h2": {
-          "type": "hotspot",
-          "settings": {
-            "x": 52,
-            "y": 70
-          }
-        },
-        "h3": {
-          "type": "hotspot",
-          "settings": {
-            "x": 76,
-            "y": 58
-          }
-        }
+        "f1": { "type": "feature", "settings": { "icon": "foot", "title": "Flexible soles", "text": "Bend where little feet bend, so muscles develop naturally." } },
+        "f2": { "type": "feature", "settings": { "icon": "shield", "title": "Tough where it counts", "text": "Reinforced toes survive scooters, football and everything after." } },
+        "f3": { "type": "feature", "settings": { "icon": "heart", "title": "Skin-friendly linings", "text": "Breathable, non-toxic materials that stay comfortable all day." } }
       },
-      "block_order": [
-        "h1",
-        "h2",
-        "h3"
-      ],
-      "settings": {
-        "heading": "Shop the look",
-        "subheading": "Tap a dot to see what they're wearing.",
-        "background": "surface",
-        "divider_top": "wave",
-        "divider_color": "#FFFFFF"
-      }
+      "block_order": ["f1", "f2", "f3"],
+      "settings": { "media_position": "left", "eyebrow": "Why Hopits", "ring_text": "Built for little adventurers", "heading": "Built for growing feet", "text": "<p>Kids' feet grow roughly a centimetre every few months, and they spend most of that time running. We design every pair around both facts — light enough to move in, sturdy enough to last, and priced so outgrowing them doesn't sting.</p>", "button_label": "Read our story", "button_link": "/pages/about-us", "background": "default", "divider_top": "none", "divider_color": "#ffffff" }
     },
-    "journal": {
-      "type": "featured-blog",
-      "settings": {
-        "blog": "news",
-        "heading": "From the journal",
-        "subheading": "Sizing tips, school-run survival and everything in between.",
-        "posts_to_show": 3,
-        "show_tag": true,
-        "show_author": false,
-        "link_label": "Read more",
-        "show_view_all": true,
-        "view_all_label": "Read the journal",
-        "background": "default",
-        "divider_top": "none"
-      }
-    },
-    "follow": {
-      "type": "follow-us",
-      "blocks": {
-        "g1": {
-          "type": "post",
-          "settings": {}
-        },
-        "g2": {
-          "type": "post",
-          "settings": {}
-        },
-        "g3": {
-          "type": "post",
-          "settings": {}
-        },
-        "g4": {
-          "type": "post",
-          "settings": {}
-        },
-        "g5": {
-          "type": "post",
-          "settings": {}
-        },
-        "g6": {
-          "type": "post",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "g5",
-        "g6"
-      ],
-      "settings": {
-        "eyebrow": "Follow us",
-        "heading": "@hopits",
-        "subheading": "Tag us in your little one's adventures.",
-        "profile_url": "",
-        "button_label": "Follow on Instagram",
-        "background": "default",
-        "divider_top": "none",
-        "image_ratio": "portrait"
-      }
-    },
-    "press": {
-      "type": "logo-list",
-      "blocks": {
-        "l1": {
-          "type": "logo",
-          "settings": {
-            "name": "Publication"
-          }
-        },
-        "l2": {
-          "type": "logo",
-          "settings": {
-            "name": "Publication"
-          }
-        },
-        "l3": {
-          "type": "logo",
-          "settings": {
-            "name": "Publication"
-          }
-        },
-        "l4": {
-          "type": "logo",
-          "settings": {
-            "name": "Publication"
-          }
-        },
-        "l5": {
-          "type": "logo",
-          "settings": {
-            "name": "Publication"
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3",
-        "l4",
-        "l5"
-      ],
-      "settings": {
-        "eyebrow": "As featured in",
-        "greyscale": true,
-        "background": "default",
-        "divider_top": "none"
-      }
-    },
-    "service": {
-      "type": "usp-bar",
-      "blocks": {
-        "s1": {
-          "type": "usp",
-          "settings": {
-            "icon": "ruler",
-            "title": "Sizing help",
-            "text": "Message us on WhatsApp before you order"
-          }
-        },
-        "s2": {
-          "type": "usp",
-          "settings": {
-            "icon": "truck",
-            "title": "Free shipping",
-            "text": "On every order above ₹999"
-          }
-        },
-        "s3": {
-          "type": "usp",
-          "settings": {
-            "icon": "return",
-            "title": "Free size exchange",
-            "text": "Swap sizes free within 7 days"
-          }
-        },
-        "s4": {
-          "type": "usp",
-          "settings": {
-            "icon": "shield",
-            "title": "Secure payment",
-            "text": "UPI, cards, net banking and COD"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "settings": {
-        "layout": "panel",
-        "divider_top": "wave",
-        "divider_color": "#FFFFFF",
-        "mobile_style": "marquee",
-        "mobile_speed": 45
-      }
+    "new_in": {
+      "type": "featured-collection",
+      "settings": { "collection": "shop", "eyebrow": "Just landed", "heading": "New in", "subheading": "Fresh styles, first dibs.", "link_label": "Shop new", "products_to_show": 8, "columns": "4", "layout": "scroll", "background": "default", "divider_top": "none", "divider_color": "#ffffff" }
     },
     "reels": {
       "type": "shoppable-video",
       "blocks": {
-        "r1": {
-          "type": "reel",
-          "settings": {
-            "product": "trotter-peach-butterfly-ballerinas"
-          }
-        },
-        "r2": {
-          "type": "reel",
-          "settings": {
-            "product": "surge-flutter-by-kicks-sports-shoes-for-girls"
-          }
-        },
-        "r3": {
-          "type": "reel",
-          "settings": {
-            "product": "explorer-wings-of-gold-loafers"
-          }
-        },
-        "r4": {
-          "type": "reel",
-          "settings": {
-            "product": "beige-butterfly-ballerinas-flat"
-          }
-        },
-        "r5": {
-          "type": "reel",
-          "settings": {
-            "product": "gardenia-beige-floral-ballerinas"
-          }
-        }
+        "r1": { "type": "reel", "settings": { "product": "trotter-peach-butterfly-ballerinas" } },
+        "r2": { "type": "reel", "settings": { "product": "surge-flutter-by-kicks-sports-shoes-for-girls" } },
+        "r3": { "type": "reel", "settings": { "product": "explorer-wings-of-gold-loafers" } },
+        "r4": { "type": "reel", "settings": { "product": "beige-butterfly-ballerinas-flat" } },
+        "r5": { "type": "reel", "settings": { "product": "gardenia-beige-floral-ballerinas" } }
       },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5"
-      ],
-      "settings": {
-        "heading": "Shop the reels",
-        "subheading": "Tap a video to watch and shop.",
-        "background": "surface"
-      }
+      "block_order": ["r1", "r2", "r3", "r4", "r5"],
+      "settings": { "heading": "Shop the reels", "subheading": "Tap a video to watch and shop.", "background": "surface" }
+    },
+    "shop_the_look": {
+      "type": "shoppable-image",
+      "blocks": {
+        "h1": { "type": "hotspot", "settings": { "product": "", "x": 28, "y": 62 } },
+        "h2": { "type": "hotspot", "settings": { "product": "", "x": 52, "y": 70 } },
+        "h3": { "type": "hotspot", "settings": { "product": "", "x": 76, "y": 58 } }
+      },
+      "block_order": ["h1", "h2", "h3"],
+      "settings": { "heading": "Shop the look", "subheading": "Tap a dot to see what they're wearing.", "background": "surface", "divider_top": "wave", "divider_color": "#ffffff" }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": { "type": "testimonial", "settings": { "rating": 5, "quote": "My daughter wore these every single day through monsoon season and they still look new. The size guide was spot on.", "author": "Priya S.", "meta": "Mum of two, Bengaluru" } },
+        "r2": { "type": "testimonial", "settings": { "rating": 5, "quote": "Finally school shoes that survive a full term. My son is rough on everything and these held up.", "author": "Rahul M.", "meta": "Dad, Pune" } },
+        "r3": { "type": "testimonial", "settings": { "rating": 4, "quote": "Ordered a size up on their advice and got a good eight months out of them. Exchange was painless too.", "author": "Anita K.", "meta": "Mum, Delhi NCR" } }
+      },
+      "block_order": ["r1", "r2", "r3"],
+      "settings": { "heading": "Loved by parents", "subheading": "What families tell us after a few months of wear and tear.", "background": "surface", "divider_top": "wave", "divider_color": "#ffffff" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How do I pick the right size?", "answer": "<p>Measure your child's foot length in centimetres and use our size finder. Add 0.5 cm of growing room — if they're between sizes, always go up.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "What if the size is wrong?", "answer": "<p>Exchange it free within 7 days of delivery, as long as the shoes are unworn and in their original box. Just reach out and we'll arrange the pickup.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "Do you offer cash on delivery?", "answer": "<p>Yes — cash on delivery is available on most pincodes across India.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are dispatched within 24 hours. Metro cities usually receive them in 2-4 working days, and the rest of India in 4-7.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "How should I clean them?", "answer": "<p>Waterproof styles rinse under a tap and air dry. For everything else, wipe with a damp cloth and mild soap, then dry away from direct sunlight.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"],
+      "settings": { "heading": "Questions parents ask", "subheading": "Still stuck? Message us on WhatsApp and we'll help you size up.", "background": "default", "divider_top": "none", "divider_color": "#ffffff" }
+    },
+    "journal": {
+      "type": "featured-blog",
+      "settings": { "blog": "news", "heading": "From the journal", "subheading": "Sizing tips, school-run survival and everything in between.", "posts_to_show": 3, "show_tag": true, "show_author": false, "link_label": "Read more", "show_view_all": true, "view_all_label": "Read the journal", "background": "default", "divider_top": "none", "divider_color": "#ffffff" }
+    },
+    "follow": {
+      "type": "follow-us",
+      "blocks": {
+        "g1": { "type": "post", "settings": { "link": "" } },
+        "g2": { "type": "post", "settings": { "link": "" } },
+        "g3": { "type": "post", "settings": { "link": "" } },
+        "g4": { "type": "post", "settings": { "link": "" } },
+        "g5": { "type": "post", "settings": { "link": "" } },
+        "g6": { "type": "post", "settings": { "link": "" } }
+      },
+      "block_order": ["g1", "g2", "g3", "g4", "g5", "g6"],
+      "settings": { "eyebrow": "Follow us", "heading": "@hopits", "subheading": "Tag us in your little one's adventures.", "profile_url": "", "image_ratio": "portrait", "button_label": "Follow on Instagram", "background": "default", "divider_top": "none", "divider_color": "#ffffff" }
+    },
+    "press": {
+      "type": "logo-list",
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "name": "Publication", "link": "" } },
+        "l2": { "type": "logo", "settings": { "name": "Publication", "link": "" } },
+        "l3": { "type": "logo", "settings": { "name": "Publication", "link": "" } },
+        "l4": { "type": "logo", "settings": { "name": "Publication", "link": "" } },
+        "l5": { "type": "logo", "settings": { "name": "Publication", "link": "" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "settings": { "eyebrow": "As featured in", "greyscale": true, "background": "default", "divider_top": "none", "divider_color": "#ffffff" }
+    },
+    "service": {
+      "type": "usp-bar",
+      "blocks": {
+        "s1": { "type": "usp", "settings": { "icon": "ruler", "title": "Sizing help", "text": "Message us on WhatsApp before you order" } },
+        "s2": { "type": "usp", "settings": { "icon": "truck", "title": "Free shipping", "text": "On every order above ₹999" } },
+        "s3": { "type": "usp", "settings": { "icon": "return", "title": "Free size exchange", "text": "Swap sizes free within 7 days" } },
+        "s4": { "type": "usp", "settings": { "icon": "shield", "title": "Secure payment", "text": "UPI, cards, net banking and COD" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": { "layout": "panel", "mobile_style": "marquee", "mobile_speed": 45, "divider_top": "wave", "divider_color": "#ffffff" }
     }
   },
   "order": [
-    "hero",
-    "usp_bar",
-    "categories",
-    "bestsellers",
-    "exclusive",
-    "shop_by_age",
-    "marquee",
-    "promos",
-    "story",
-    "new_in",
-    "reels",
-    "shop_the_look",
-    "testimonials",
-    "faq",
-    "journal",
-    "follow",
-    "press",
-    "service"
+    "hero", "usp_bar", "categories", "bestsellers", "exclusive", "shop_by_age",
+    "marquee", "promos", "story", "new_in", "reels", "shop_the_look",
+    "testimonials", "faq", "journal", "follow", "press", "service"
   ]
 }

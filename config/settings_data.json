@@ -9,7 +9,8 @@
  */
 {
   "current": {
-    "logo_width": 140,
+    "logo": "shopify://shop_images/Hopits_logo_ad28404e-13bf-49ab-9882-9efddff84567.png",
+    "logo_width": 110,
     "favicon": "shopify://shop_images/Icon.jpg",
     "brand_tagline": "Shoes built for little adventurers.",
     "color_ink": "#17210F",
@@ -69,6 +70,13 @@
     "enable_sr_chatbot": true,
     "snapmint_mid": "7918",
     "enable_structured_data": true,
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {}
+      }
+    },
+    "content_for_index": [],
     "blocks": {
       "14060646107696862457": {
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",

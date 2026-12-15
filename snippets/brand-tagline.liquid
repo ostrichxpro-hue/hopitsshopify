@@ -1,0 +1,17 @@
+{%- comment -%}
+  The brand line: BE YOU | DO YOU | FOR YOU.
+
+  "You" carries a different brand pastel each time, drawn behind the word as a
+  marker stroke rather than used as the text colour -- the pastels are too
+  light to read as type on a white band. The dividers are rounded bars, not
+  typed pipe characters. Styling lives in base.css under "Brand line".
+
+  @param {string} [extra_class] - modifier on the wrapper, e.g. 'brand-tag--lg'
+{%- endcomment -%}
+<p class="brand-tag{% if extra_class %} {{ extra_class }}{% endif %}">
+  <span class="brand-tag__item">Be <span class="brand-tag__you brand-tag__you--1">You</span></span>
+  <span class="brand-tag__sep" aria-hidden="true"></span>
+  <span class="brand-tag__item">Do <span class="brand-tag__you brand-tag__you--2">You</span></span>
+  <span class="brand-tag__sep" aria-hidden="true"></span>
+  <span class="brand-tag__item">For <span class="brand-tag__you brand-tag__you--3">You</span></span>
+</p>

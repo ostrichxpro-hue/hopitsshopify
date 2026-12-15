@@ -70,6 +70,65 @@ p:last-child { margin-bottom: 0; }
 /* Collection pages run edge to edge so the product photography has room. */
 .page-width--flush { max-width: none; }
 
+/* --- Brand line: BE YOU | DO YOU | FOR YOU --------------------------------
+   "You" is the word that carries the promise, so it gets a brand pastel drawn
+   behind it like a marker stroke, each one a different colour and tilted a
+   degree or two so the lockup reads hand-made rather than typeset. The pastels
+   are too light to use as text colour on a white band, which is why they are
+   the fill and the ink sits on top: that holds its contrast on the dark footer
+   and on any light section, with no second colour scheme to maintain.
+   The dividers are rounded bars, not typed pipes -- a pipe at this weight
+   reads as a dropped letter. Below 600px the three phrases stack instead of
+   wrapping, so a divider can never be left dangling at the end of a line. */
+.brand-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em 0.8em;
+  margin: 0;
+  font-family: var(--hp-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  font-size: clamp(1.7rem, 3.2vw, 3rem);
+}
+.brand-tag__item { white-space: nowrap; }
+.brand-tag__you {
+  display: inline-block;
+  padding: 0.14em 0.26em 0.16em 0.34em;
+  border-radius: 0.42em;
+  background: var(--hp-primary);
+  color: var(--hp-ink);
+}
+.brand-tag__you--1 { background: var(--hp-primary); transform: rotate(-1.6deg); }
+.brand-tag__you--2 { background: var(--hp-coral); transform: rotate(1.4deg); }
+.brand-tag__you--3 { background: var(--hp-teal); transform: rotate(-1.2deg); }
+.brand-tag__sep {
+  flex: none;
+  width: 0.12em;
+  height: 1.1em;
+  border-radius: 1em;
+  background: currentColor;
+  opacity: 0.28;
+}
+.brand-tag--lg { font-size: clamp(2rem, 4.4vw, 4rem); }
+@media screen and (max-width: 599px) {
+  .brand-tag { flex-direction: column; gap: 0.34em; }
+  .brand-tag__sep { display: none; }
+}
+
+/* The footer band it sits in: a full-width brand statement above the columns. */
+.footer__brand-band {
+  padding-block: 3.6rem;
+  margin-bottom: 3.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+@media screen and (max-width: 749px) {
+  .footer__brand-band { padding-block: 2.8rem; margin-bottom: 2.8rem; }
+}
+
 @media screen and (min-width: 750px) {
   .page-width { padding-inline: 3.2rem; }
 }

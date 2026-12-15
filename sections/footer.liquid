@@ -1,5 +1,9 @@
 <footer class="footer footer--{{ section.settings.color_scheme | default: 'ink' }}">
   <div class="page-width">
+    <div class="footer__brand-band">
+      {% render 'brand-tagline', extra_class: 'brand-tag--lg' %}
+    </div>
+
     <div class="footer__grid">
       <div>
         <div class="footer__logo">

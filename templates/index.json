@@ -248,8 +248,8 @@
     }
   },
   "order": [
-    "hero", "usp_bar", "categories", "bestsellers", "exclusive", "shop_by_age",
-    "marquee", "promos", "story", "new_in", "reels", "shop_the_look",
+    "hero", "usp_bar", "categories", "bestsellers", "new_in", "shop_by_age",
+    "marquee", "promos", "story", "exclusive", "reels", "shop_the_look",
     "testimonials", "faq", "journal", "follow", "press", "service"
   ]
 }

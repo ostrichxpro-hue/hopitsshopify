@@ -56,6 +56,40 @@ section that cannot be added from the editor — then:
 Code files (`*.liquid`, `assets/*.css`, `assets/*.js`, `locales/*.json`,
 `config/settings_schema.json`) are developer-owned. Push those freely.
 
+### theme_bash's sandbox goes stale. Never trust it alone.
+
+The sandbox is checked out once and does NOT refresh when the merchant edits
+the theme. It will keep showing you the old file for the rest of the session,
+with no warning. This has already caused real damage once: the merchant's
+banner edits were reported back to them as "not saved" when they had saved
+fine, because the sandbox was showing a copy from before their edit.
+
+Before telling anyone a file is unchanged, and before any publish, check the
+Admin API, which always reflects Shopify's current state:
+
+```graphql
+{ theme(id: "gid://shopify/OnlineStoreTheme/131173548078") {
+    files(filenames: ["templates/index.json"], first: 1) {
+      nodes { filename size checksumMd5 updatedAt } } } }
+```
+
+`size` and `checksumMd5` are the plain file bytes and md5, so they compare
+directly against a local `wc -c` / `md5sum`. One caveat: the `body.content`
+field PREPENDS Shopify's auto-generated header, and for settings_data.json it
+also merges in a presets block from settings_schema, so content does not round
+trip to the stored bytes for that file. Templates do round trip.
+
+### Publishing when the merchant has edited the theme
+
+`theme_publish` refuses with `changed_on_shopify` when files changed on Shopify
+after the sandbox was checked out. That refusal is a feature: publishing would
+roll those files back to the sandbox's stale copies.
+
+`force: true` DOES overwrite them. It is not a formality. Before using it:
+pull the current content of every file it names, confirm with the merchant,
+publish, then immediately re-check and restore. Expect the restore to be
+needed, not to be a precaution.
+
 ### Checking sync without breaking anything
 
 Compare by hash, pull what differs, push nothing:

@@ -441,6 +441,17 @@ textarea.field__input { min-height: 12rem; resize: vertical; }
 }
 .colorways__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .colorways__item--current { border-color: var(--hp-ink); }
+
+/* Product page colourway picker: the same lockup as the card, sized to read as
+   a control rather than a thumbnail strip. The current tile keeps the 1px
+   border and darkens instead of thickening, so the row does not shift. */
+.colorways--lg { gap: 0.8rem; }
+.colorways--lg .colorways__item {
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: calc(var(--hp-radius-card) - 8px);
+}
+.colorways--lg .colorways__item--current { box-shadow: inset 0 0 0 1px var(--hp-ink); }
 .colorways__more {
   display: grid;
   place-items: center;

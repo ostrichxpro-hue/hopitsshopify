@@ -121,8 +121,18 @@
             </div>
 
           {%- when 'variant_picker' -%}
-            {%- unless product.has_only_default_variant -%}
+            {%- comment -%}
+              The colourway row rides inside this block rather than becoming a
+              block of its own, so adding it needs no edit to the merchant's
+              product template.
+            {%- endcomment -%}
+            {%- assign colorway_siblings = product.metafields['shopify--discovery--product_recommendation'].related_products.value -%}
+            {%- if colorway_siblings.size > 0 or product.has_only_default_variant == false -%}
               <div {{ block.shopify_attributes }}>
+                {%- if colorway_siblings.size > 0 -%}
+                  {% render 'product-colorways', product: product, siblings: colorway_siblings %}
+                {%- endif -%}
+                {%- unless product.has_only_default_variant -%}
                 {%- for option in product.options_with_values -%}
                   {%- assign option_index = forloop.index0 -%}
                   {%- assign is_color = false -%}
@@ -171,8 +181,9 @@
                     </div>
                   </div>
                 {%- endfor -%}
+                {%- endunless -%}
               </div>
-            {%- endunless -%}
+            {%- endif -%}
 
           {%- when 'stock' -%}
             <div

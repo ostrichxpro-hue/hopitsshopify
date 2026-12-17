@@ -1,0 +1,41 @@
+{%- comment -%}
+  Colourway picker for the product page.
+
+  Siblings come from the same Search & Discovery `related_products` metafield
+  the product cards read, so a range is grouped in one place: set the related
+  products on each colour once and both the card and this row pick it up. Do
+  not introduce a second source of truth for the grouping.
+
+  The product being viewed is drawn first and marked current, so the row reads
+  as a picker rather than a recommendation strip. A sibling with no image is
+  skipped: an empty tile looks broken next to real photography.
+
+  @param {object} product - the product being viewed
+  @param {array} siblings - the other colourways, resolved by the caller
+{%- endcomment -%}
+{%- liquid
+  assign colour_count = siblings.size | plus: 1
+-%}
+<div class="variant-group">
+  <div class="variant-group__header">
+    <span class="variant-group__label">
+      {{ 'products.product.colour' | t }}
+      <span class="variant-group__value">{{ 'products.product.colour_count' | t: count: colour_count }}</span>
+    </span>
+  </div>
+
+  <div class="colorways colorways--lg">
+    <span class="colorways__item colorways__item--current" aria-current="true" title="{{ product.title | escape }}">
+      {%- if product.featured_media -%}
+        <img src="{{ product.featured_media | image_url: width: 180 }}" alt="" loading="lazy" width="64" height="64">
+      {%- endif -%}
+    </span>
+    {%- for sibling in siblings -%}
+      {%- if sibling.featured_media -%}
+        <a href="{{ sibling.url }}" class="colorways__item" title="{{ sibling.title | escape }}">
+          <img src="{{ sibling.featured_media | image_url: width: 180 }}" alt="{{ sibling.title | escape }}" loading="lazy" width="64" height="64">
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>

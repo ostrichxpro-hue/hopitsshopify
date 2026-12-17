@@ -12,7 +12,7 @@
       {%- if section.settings.image != blank -%}
       <div class="split__media">
         {%- if section.settings.image != blank -%}
-          <span class="media media--landscape">
+          <span class="media media--square">
             <img
               src="{{ section.settings.image | image_url: width: 1000 }}"
               srcset="{{ section.settings.image | image_url: width: 500 }} 500w, {{ section.settings.image | image_url: width: 1000 }} 1000w"

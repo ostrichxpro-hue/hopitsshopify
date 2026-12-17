@@ -70,13 +70,6 @@
             "heading": "Specifications"
           }
         },
-        "size_help": {
-          "type": "size_help",
-          "settings": {
-            "text": "Between sizes? Go a size up — and swap it free within 7 days if it's wrong.",
-            "link_label": "Find my size"
-          }
-        },
         "payments": {
           "type": "payments",
           "settings": {
@@ -119,7 +112,6 @@
         "rating",
         "price",
         "variant_picker",
-        "size_help",
         "stock",
         "buy_buttons",
         "offer",

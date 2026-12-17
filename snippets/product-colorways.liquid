@@ -10,18 +10,19 @@
   as a picker rather than a recommendation strip. A sibling with no image is
   skipped: an empty tile looks broken next to real photography.
 
+  The label is "More colours", not "Colour", because a product that has its own
+  Color variant option would otherwise show two colour controls stacked.
+
+  No count is shown. Shopify caps that metafield at 10 entries, so a range
+  wider than eleven (Surge runs to nineteen) would be undercounted, and a
+  number that contradicts the catalogue is worse than no number.
+
   @param {object} product - the product being viewed
   @param {array} siblings - the other colourways, resolved by the caller
 {%- endcomment -%}
-{%- liquid
-  assign colour_count = siblings.size | plus: 1
--%}
 <div class="variant-group">
   <div class="variant-group__header">
-    <span class="variant-group__label">
-      {{ 'products.product.colour' | t }}
-      <span class="variant-group__value">{{ 'products.product.colour_count' | t: count: colour_count }}</span>
-    </span>
+    <span class="variant-group__label">{{ 'products.product.more_colours' | t }}</span>
   </div>
 
   <div class="colorways colorways--lg">

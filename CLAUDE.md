@@ -74,10 +74,26 @@ Admin API, which always reflects Shopify's current state:
 ```
 
 `size` and `checksumMd5` are the plain file bytes and md5, so they compare
-directly against a local `wc -c` / `md5sum`. One caveat: the `body.content`
-field PREPENDS Shopify's auto-generated header, and for settings_data.json it
-also merges in a presets block from settings_schema, so content does not round
-trip to the stored bytes for that file. Templates do round trip.
+directly against a local `wc -c` / `md5sum`.
+
+**`body.content` does NOT round trip to the stored bytes. Not for any JSON
+file.** It prepends Shopify's auto-generated header; for settings_data.json it
+also merges in a presets block from settings_schema; and for templates it
+re-serialises the JSON in its own layout. A template the theme editor wrote at
+14,463 bytes came back as 23,690 bytes of the same data, because the editor
+writes arrays compactly and the API expands them one entry per line.
+
+The practical consequence is severe: **once the merchant edits a template in
+the theme editor, a session whose sandbox predates that edit cannot resync it.**
+The content can be read, but not reproduced byte-for-byte, so the sandbox's
+stale copy is the only copy that session can publish. Publishing then rolls the
+merchant's edit back.
+
+So when `theme_publish` reports `changed_on_shopify` on a template, do NOT try
+to rebuild the file from `body.content` and do NOT use `force`. Say so, and
+either have the merchant make the change in the theme editor (which writes to
+the live theme at once and needs no publish), or wait for a session whose
+sandbox is checked out after their edit.
 
 ### Publishing when the merchant has edited the theme
 

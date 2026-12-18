@@ -95,16 +95,48 @@ either have the merchant make the change in the theme editor (which writes to
 the live theme at once and needs no publish), or wait for a session whose
 sandbox is checked out after their edit.
 
-### Publishing when the merchant has edited the theme
+### Publishing: theme_publish does NOT protect you. Verify by hand.
 
-`theme_publish` refuses with `changed_on_shopify` when files changed on Shopify
-after the sandbox was checked out. That refusal is a feature: publishing would
-roll those files back to the sandbox's stale copies.
+**The `changed_on_shopify` refusal cannot be relied on.** On 18 Dec a publish
+went straight through with no refusal and no error, and silently overwrote
+`templates/index.json` with the sandbox's stale copy, destroying a homepage the
+merchant had edited seven hours earlier. `published: true`, `userErrors: []`,
+`rejectedReason: null`. The guard this file previously described as "a feature"
+did not fire.
 
-`force: true` DOES overwrite them. It is not a formality. Before using it:
-pull the current content of every file it names, confirm with the merchant,
-publish, then immediately re-check and restore. Expect the restore to be
-needed, not to be a precaution.
+So treat `theme_publish` as unconditionally destructive to every merchant-owned
+file whose sandbox copy differs from Shopify. **Before every publish**, compare
+all five by md5 — the sandbox against the Admin API:
+
+```
+templates/*.json   config/settings_data.json
+sections/header-group.json   sections/footer-group.json
+```
+
+If any differs, **do not publish**. There is no flag that makes it safe and no
+refusal to fall back on. Either get the change onto the live theme another way
+(the merchant editing in the theme editor or Edit code writes to the live theme
+at once and needs no publish), or hand the work to a session whose sandbox was
+checked out after the merchant's last edit.
+
+`force: true` is the same thing with the pretence removed. Never use it.
+
+### If a publish has already overwritten a template
+
+This recovery worked and is worth repeating:
+
+1. Re-check the Admin API at once and see exactly which files moved.
+2. The Admin API's `body.content` for the overwritten file is the ONLY copy of
+   the merchant's content left, and it does not round trip (see above) — so a
+   transcription of it is semantically right but not byte-identical. That is
+   good enough: JSON whitespace does not render.
+3. Write that transcription back, validate it with `jq`, commit, publish, then
+   confirm by fetching the storefront, not by screenshot (`theme_screenshot`
+   renders the sandbox, not the live site).
+4. Say plainly what could not be recovered. Anything the merchant changed after
+   the last `body.content` read is gone, and Shopify's theme version history in
+   admin is the only exact way back — but restoring a version also reverts every
+   code fix published since, so weigh that before recommending it.
 
 ### Checking sync without breaking anything
 

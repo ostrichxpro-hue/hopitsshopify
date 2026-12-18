@@ -1,0 +1,197 @@
+{%- comment -%}
+  Coupon flip bar.
+
+  A one-line bar that cycles through the live coupons. Built to sit directly
+  under the header, above the hero, but it is an ordinary section so it can be
+  dragged anywhere on the page.
+
+  Each coupon is a block. The code reuses the global [data-copy-code] handler in
+  theme.js, so tapping a code copies it and raises the same toast the product
+  page uses -- there is no new JavaScript here and nothing to keep in sync.
+
+  The flip is pure CSS. Every coupon sits stacked in the same box and takes its
+  turn via an animation delay, so the keyframes have to know how many there are:
+  they are written out below from section.blocks.size. That keeps the whole
+  thing in one file with no base.css change, which matters because this section
+  can be pasted straight into Edit code.
+
+  With one coupon there is nothing to cycle, so it just sits there. With none
+  the section renders nothing rather than an empty bar.
+{%- endcomment -%}
+
+{%- liquid
+  assign count = section.blocks.size
+  assign seconds = section.settings.seconds | at_least: 2
+  assign cycle = seconds | times: count
+  assign slot = 100 | divided_by: count
+  assign flip = slot | divided_by: 5 | at_least: 2
+  assign in_at = flip
+  assign out_at = slot | minus: flip
+  if out_at <= in_at
+    assign out_at = in_at
+  endif
+-%}
+
+{%- if count > 0 -%}
+  {%- style -%}
+    #cf-{{ section.id }} {
+      --cf-cycle: {{ cycle }}s;
+      background: {{ section.settings.background }};
+      color: {{ section.settings.text_color }};
+    }
+    #cf-{{ section.id }} .coupon-flip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      min-height: 4.4rem;
+      padding-block: 0.6rem;
+      font-size: 1.4rem;
+    }
+    #cf-{{ section.id }} .coupon-flip__prefix {
+      flex: none;
+      font-family: var(--hp-font-heading);
+      font-weight: 600;
+      opacity: 0.75;
+    }
+    /* The coupons stack in one grid cell rather than being absolutely
+       positioned. Grid sizes the cell to the widest coupon, so the track keeps
+       an intrinsic width and the lead-in and the coupon centre together as one
+       group instead of the lead-in stranding itself at the far left. */
+    #cf-{{ section.id }} .coupon-flip__track {
+      display: grid;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      perspective: 600px;
+    }
+    #cf-{{ section.id }} .coupon-flip__item {
+      grid-area: 1 / 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      transform: rotateX(-90deg);
+      transform-origin: 50% 0;
+      backface-visibility: hidden;
+      animation: cf-{{ section.id }} var(--cf-cycle) infinite;
+      animation-delay: calc(var(--cf-i) * var(--cf-cycle) / {{ count }});
+    }
+    /* Paused on hover and while a code has focus, so the coupon cannot flip
+       away from under the pointer mid-tap. */
+    #cf-{{ section.id }}:hover .coupon-flip__item,
+    #cf-{{ section.id }}:focus-within .coupon-flip__item {
+      animation-play-state: paused;
+    }
+    #cf-{{ section.id }} .coupon-flip__text { overflow: hidden; text-overflow: ellipsis; }
+    #cf-{{ section.id }} .coupon-flip__code {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px dashed currentColor;
+      border-radius: 999px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 1rem;
+      cursor: pointer;
+    }
+    #cf-{{ section.id }} .coupon-flip__code:hover { background: rgba(0, 0, 0, 0.07); }
+    #cf-{{ section.id }} .coupon-flip__hint { font-weight: 400; opacity: 0.7; font-size: 0.86em; }
+
+    @keyframes cf-{{ section.id }} {
+      0%            { opacity: 0; transform: rotateX(-90deg); }
+      {{ in_at }}%  { opacity: 1; transform: rotateX(0deg); }
+      {{ out_at }}% { opacity: 1; transform: rotateX(0deg); }
+      {{ slot }}%   { opacity: 0; transform: rotateX(90deg); }
+      100%          { opacity: 0; transform: rotateX(90deg); }
+    }
+
+    @media screen and (max-width: 749px) {
+      #cf-{{ section.id }} .coupon-flip__inner { font-size: 1.3rem; gap: 0.8rem; }
+      #cf-{{ section.id }} .coupon-flip__prefix { display: none; }
+    }
+
+    /* Cycling text is motion. Reduced motion gets the first coupon, held. */
+    @media (prefers-reduced-motion: reduce) {
+      #cf-{{ section.id }} .coupon-flip__item { animation: none; }
+      #cf-{{ section.id }} .coupon-flip__item:first-child { opacity: 1; transform: none; }
+    }
+  {%- endstyle -%}
+
+  <div class="coupon-flip" id="cf-{{ section.id }}">
+    <div class="page-width">
+      <div class="coupon-flip__inner">
+        {%- if section.settings.prefix != blank -%}
+          <span class="coupon-flip__prefix">{{ section.settings.prefix | escape }}</span>
+        {%- endif -%}
+
+        <div class="coupon-flip__track">
+          {%- for block in section.blocks -%}
+            <div
+              class="coupon-flip__item"
+              style="--cf-i: {{ forloop.index0 }};"
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.text != blank -%}
+                <span class="coupon-flip__text">{{ block.settings.text | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.code != blank -%}
+                <button
+                  type="button"
+                  class="coupon-flip__code"
+                  data-copy-code="{{ block.settings.code | escape }}"
+                  aria-label="{{ 'products.product.copy_code' | t: code: block.settings.code }}"
+                >
+                  <span>{{ block.settings.code | escape }}</span>
+                  <span class="coupon-flip__hint">{{ block.settings.copy_label | escape }}</span>
+                </button>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Coupon flip bar",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Cycles through your live coupons in a single line. Drag this section above the hero to sit it under the menu bar. Codes are advertised here only -- Fastrr codes are set up in Shiprocket and Shopify codes in Discounts."
+    },
+    { "type": "text", "id": "prefix", "label": "Lead-in text", "default": "Today's offers", "info": "Hidden on mobile to keep the bar to one line." },
+    { "type": "range", "id": "seconds", "min": 2, "max": 10, "step": 1, "unit": "s", "label": "Seconds per coupon", "default": 4 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F4F3B6" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#17210F" }
+  ],
+  "blocks": [
+    {
+      "type": "coupon",
+      "name": "Coupon",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Offer", "default": "Flat ₹100 off your first order" },
+        { "type": "text", "id": "code", "label": "Code", "default": "HOP100" },
+        { "type": "text", "id": "copy_label", "label": "Copy hint", "default": "Tap to copy" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Coupon flip bar",
+      "blocks": [{ "type": "coupon" }, { "type": "coupon" }]
+    }
+  ]
+}
+{% endschema %}

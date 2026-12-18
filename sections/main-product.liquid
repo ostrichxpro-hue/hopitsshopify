@@ -443,28 +443,28 @@
       {{ 'products.product.sold_out' | t }}
     {%- endif -%}
   </button>
-</div>
 
-{%- comment -%}
-  Variant data for the picker. price_html is pre-rendered so switching a variant
-  never has to reimplement money formatting in JS.
-{%- endcomment -%}
-<script type="application/json" data-variant-json>
-  [
-    {%- for variant in product.variants -%}
-      {
-        "id": {{ variant.id }},
-        "options": {{ variant.options | json }},
-        "available": {{ variant.available | json }},
-        "sku": {{ variant.sku | json }},
-        "media_id": {{ variant.featured_media.id | default: 0 | json }},
-        "inventory": {{ variant.inventory_quantity | default: 0 | json }},
-        "low": {% if variant.inventory_management != blank and variant.inventory_quantity > 0 and variant.inventory_quantity <= low_stock_at %}true{% else %}false{% endif %},
-        "price_html": {% capture variant_price %}{% render 'price', variant: variant, class: 'price--large', show_save: true %}{% endcapture %}{{ variant_price | strip_newlines | json }}
-      }{% unless forloop.last %},{% endunless %}
-    {%- endfor -%}
-  ]
-</script>
+  {%- comment -%}
+    Variant data for the picker. price_html is pre-rendered so switching a variant
+    never has to reimplement money formatting in JS.
+  {%- endcomment -%}
+  <script type="application/json" data-variant-json>
+    [
+      {%- for variant in product.variants -%}
+        {
+          "id": {{ variant.id }},
+          "options": {{ variant.options | json }},
+          "available": {{ variant.available | json }},
+          "sku": {{ variant.sku | json }},
+          "media_id": {{ variant.featured_media.id | default: 0 | json }},
+          "inventory": {{ variant.inventory_quantity | default: 0 | json }},
+          "low": {% if variant.inventory_management != blank and variant.inventory_quantity > 0 and variant.inventory_quantity <= low_stock_at %}true{% else %}false{% endif %},
+          "price_html": {% capture variant_price %}{% render 'price', variant: variant, class: 'price--large', show_save: true %}{% endcapture %}{{ variant_price | strip_newlines | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+</div>
 
 {% schema %}
 {

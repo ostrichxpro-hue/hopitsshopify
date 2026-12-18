@@ -436,7 +436,14 @@
   /* --- Variant picker ------------------------------------------------------ */
 
   function VariantPicker(root) {
-    var dataEl = root.querySelector('[data-variant-json]');
+    /* The variant JSON is expected inside the picker root. It once sat just
+       outside it, which made this lookup return null and the function return
+       before binding a single change handler -- the picker still highlighted
+       the size the shopper clicked, but the hidden id never moved off the
+       first variant, so every size added the smallest one to the cart. Falling
+       back to a document-level lookup means that markup mistake can never
+       silently cost an order again. */
+    var dataEl = root.querySelector('[data-variant-json]') || document.querySelector('[data-variant-json]');
     if (!dataEl) return;
 
     var variants;

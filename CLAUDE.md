@@ -2,14 +2,16 @@
 
 ## The store is LIVE
 
-`www.hopits.com` serves theme **`gid://shopify/OnlineStoreTheme/131173548078`**
-("Hopits D2C by Vivek, Dec"), published 14 Dec 2026. It takes roughly 9-10
+`www.hopits.com` serves theme **`gid://shopify/OnlineStoreTheme/132001071150`**
+("Hopits D2C by Vivek - 18 Dec"), published 18 Dec 2026. It takes roughly 9-10
 orders and 2,000 sessions a day. Treat every change as a change to a shop that
 is trading.
 
 Rollback, if a change goes wrong: Shopify admin → Online Store → Themes →
-publish **`130129756206`** ("Fastrr<Vivek> of Hopits - Vivek June 01_Update").
-It is unpublished but intact.
+publish **`131173548078`** ("Hopits D2C by Vivek, Dec"). It is the theme this
+one was duplicated from, so it is identical apart from the coupon flip bar and
+the removed sizing block, and it is unpublished but intact. Older fallback:
+`130129756206` ("Fastrr<Vivek> of Hopits - Vivek June 01_Update").
 
 Because the theme is live, a `theme_commit` is saved as a version but is NOT
 shown to customers until the theme is published again. Say so when you commit,
@@ -95,48 +97,42 @@ either have the merchant make the change in the theme editor (which writes to
 the live theme at once and needs no publish), or wait for a session whose
 sandbox is checked out after their edit.
 
-### Publishing: theme_publish does NOT protect you. Verify by hand.
+### Publishing: what actually happens, and the safe way to do it
 
-**The `changed_on_shopify` refusal cannot be relied on.** On 18 Dec a publish
-went straight through with no refusal and no error, and silently overwrote
-`templates/index.json` with the sandbox's stale copy, destroying a homepage the
-merchant had edited seven hours earlier. `published: true`, `userErrors: []`,
-`rejectedReason: null`. The guard this file previously described as "a feature"
-did not fire.
+`theme_publish` does NOT refuse when the merchant has edited the theme. On
+18 Dec it returned `published: true`, `userErrors: []`, `rejectedReason: null`
+and overwrote `templates/index.json`, destroying a homepage edited seven hours
+earlier. There is no guard. Do not expect one.
 
-So treat `theme_publish` as unconditionally destructive to every merchant-owned
-file whose sandbox copy differs from Shopify. **Before every publish**, compare
-all five by md5 — the sandbox against the Admin API:
+**The mechanism.** A publish re-applies every file THIS session has committed
+to that theme. Files you never committed are left alone — `settings_data.json`
+and the two section groups sat untouched through four publishes. The trap is a
+merchant-owned file you committed *earlier in the session*: it stays in the
+committed set and is re-applied by every later publish, silently reverting
+whatever the merchant did in between. Committing `index.json` once poisons
+every publish from that session onwards.
 
-```
-templates/*.json   config/settings_data.json
-sections/header-group.json   sections/footer-group.json
-```
+You also cannot read the merchant's file out of the sandbox to fix it: the
+sandbox's checkout of a JSON file is the API-served form — expanded layout plus
+the `/* */` header — not the stored bytes. The theme editor writes compact JSON.
+A homepage stored at 14,332 bytes checks out at 23,590.
 
-If any differs, **do not publish**. There is no flag that makes it safe and no
-refusal to fall back on. Either get the change onto the live theme another way
-(the merchant editing in the theme editor or Edit code writes to the live theme
-at once and needs no publish), or hand the work to a session whose sandbox was
-checked out after the merchant's last edit.
+**So: duplicate, work, publish the duplicate.** This is the safe pattern and it
+needs no transcription:
 
-`force: true` is the same thing with the pretence removed. Never use it.
+1. `themeDuplicate` the live theme. The copy holds the merchant's templates,
+   settings and section groups as its own stored bytes, byte-for-byte.
+2. Work on the duplicate. Touch only developer-owned files. Confirm the
+   merchant-owned files are absent from the `pending` list before committing.
+3. Compare the duplicate's merchant-owned files to the live theme by md5 — they
+   must be identical — and check the live `index.json` has not moved since the
+   duplicate was made.
+4. Commit and publish the duplicate. It becomes live with the merchant's work
+   intact; the old theme stays as an exact rollback.
+5. Update the theme ID at the top of this file.
 
-### If a publish has already overwritten a template
-
-This recovery worked and is worth repeating:
-
-1. Re-check the Admin API at once and see exactly which files moved.
-2. The Admin API's `body.content` for the overwritten file is the ONLY copy of
-   the merchant's content left, and it does not round trip (see above) — so a
-   transcription of it is semantically right but not byte-identical. That is
-   good enough: JSON whitespace does not render.
-3. Write that transcription back, validate it with `jq`, commit, publish, then
-   confirm by fetching the storefront, not by screenshot (`theme_screenshot`
-   renders the sandbox, not the live site).
-4. Say plainly what could not be recovered. Anything the merchant changed after
-   the last `body.content` read is gone, and Shopify's theme version history in
-   admin is the only exact way back — but restoring a version also reverts every
-   code fix published since, so weigh that before recommending it.
+`force: true` is never the answer. Neither is rebuilding a template from
+`body.content`.
 
 ### Checking sync without breaking anything
 

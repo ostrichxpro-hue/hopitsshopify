@@ -2367,6 +2367,73 @@ input:checked + .variant-option--swatch { background: var(--hp-bg); border-color
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Coupons in the cart. Every offer is listed; the ones the cart does not
+   qualify for yet are greyed and labelled with what is missing, because a
+   shopper one pair short of "buy any 2" is exactly who needs to see it.
+   `order` floats the usable ones to the top so Liquid never has to sort. */
+.cart-coupons {
+  margin-bottom: 1.6rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px dashed var(--hp-border);
+  border-radius: var(--hp-radius-input);
+  background: var(--hp-surface);
+}
+.cart-coupons__title {
+  margin: 0 0 0.9rem;
+  font-family: var(--hp-font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hp-ink-soft);
+}
+.cart-coupons__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.cart-coupons__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.2rem 1rem;
+  font-size: 1.35rem;
+}
+/* A locked coupon is not disabled furniture -- it is the nudge that earns the
+   second pair. The pill greys out so it cannot be mistaken for usable, but the
+   offer stays readable and the "Add 1 more item" line is the loudest thing in
+   the row. */
+.cart-coupons__item--locked { order: 1; }
+.cart-coupons__item--locked .cart-coupons__code { opacity: 0.45; }
+.cart-coupons__item--locked .cart-coupons__text { color: var(--hp-ink-soft); font-weight: 500; }
+.cart-coupons__item--locked .cart-coupons__state { color: var(--hp-deep); font-weight: 600; }
+.cart-coupons__code {
+  grid-row: span 2;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  border: 1px dashed currentColor;
+  border-radius: var(--hp-radius-input);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 1rem;
+  /* Codes share a floor width so the offer column starts on one line rather
+     than stepping in and out with the length of each code. */
+  min-width: 8.5rem;
+  justify-content: center;
+  text-align: center;
+}
+button.cart-coupons__code { cursor: pointer; }
+button.cart-coupons__code:hover { background: rgba(var(--hp-ink-rgb), 0.08); }
+.cart-coupons__text { font-weight: 600; line-height: 1.35; }
+.cart-coupons__state { font-size: 1.2rem; color: var(--hp-ink-soft); }
+
 .cart-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
 .cart-item {
   display: grid;

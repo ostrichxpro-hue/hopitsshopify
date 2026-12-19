@@ -37,6 +37,8 @@
 
     {%- if cart.item_count > 0 -%}
       <div class="cart-drawer__footer">
+        {% render 'cart-coupons' %}
+
         {%- if settings.cart_show_note -%}
           <details style="margin-bottom:1.2rem">
             <summary style="cursor:pointer;font-size:1.4rem;font-weight:600">{{ 'cart.general.note' | t }}</summary>

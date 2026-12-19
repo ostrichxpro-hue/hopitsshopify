@@ -233,9 +233,18 @@
         "id": "card_shadow",
         "label": "t:settings.shape.card_shadow",
         "options": [
-          { "value": "none", "label": "t:settings.shape.shadow_none" },
-          { "value": "soft", "label": "t:settings.shape.shadow_soft" },
-          { "value": "pop", "label": "t:settings.shape.shadow_pop" }
+          {
+            "value": "none",
+            "label": "t:settings.shape.shadow_none"
+          },
+          {
+            "value": "soft",
+            "label": "t:settings.shape.shadow_soft"
+          },
+          {
+            "value": "pop",
+            "label": "t:settings.shape.shadow_pop"
+          }
         ],
         "default": "soft"
       },
@@ -256,9 +265,18 @@
         "id": "card_image_ratio",
         "label": "t:settings.product_card.image_ratio",
         "options": [
-          { "value": "square", "label": "t:settings.product_card.ratio_square" },
-          { "value": "portrait", "label": "t:settings.product_card.ratio_portrait" },
-          { "value": "landscape", "label": "t:settings.product_card.ratio_landscape" }
+          {
+            "value": "square",
+            "label": "t:settings.product_card.ratio_square"
+          },
+          {
+            "value": "portrait",
+            "label": "t:settings.product_card.ratio_portrait"
+          },
+          {
+            "value": "landscape",
+            "label": "t:settings.product_card.ratio_landscape"
+          }
         ],
         "default": "square"
       },
@@ -332,8 +350,14 @@
         "id": "cart_type",
         "label": "t:settings.cart.type",
         "options": [
-          { "value": "drawer", "label": "t:settings.cart.type_drawer" },
-          { "value": "page", "label": "t:settings.cart.type_page" }
+          {
+            "value": "drawer",
+            "label": "t:settings.cart.type_drawer"
+          },
+          {
+            "value": "page",
+            "label": "t:settings.cart.type_page"
+          }
         ],
         "default": "drawer"
       },
@@ -355,6 +379,29 @@
         "label": "t:settings.cart.free_shipping_threshold",
         "info": "t:settings.cart.free_shipping_threshold_info",
         "default": 999
+      }
+    ]
+  },
+  {
+    "name": "t:settings.offers.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings.offers.intro"
+      },
+      {
+        "type": "textarea",
+        "id": "coupon_list",
+        "label": "t:settings.offers.list",
+        "info": "t:settings.offers.list_info",
+        "default": "HOP100 | Flat ₹100 off your first order with us. | 1 | 0\nHOP2 | Buy any 2, get flat ₹150 off. | 2 | 0"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_coupons",
+        "label": "t:settings.offers.in_cart",
+        "info": "t:settings.offers.in_cart_info",
+        "default": true
       }
     ]
   },
@@ -396,9 +443,21 @@
         "label": "Instagram",
         "info": "https://instagram.com/shophopits"
       },
-      { "type": "text", "id": "social_facebook", "label": "Facebook" },
-      { "type": "text", "id": "social_youtube", "label": "YouTube" },
-      { "type": "text", "id": "social_pinterest", "label": "Pinterest" },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      },
       {
         "type": "header",
         "content": "t:settings.social.support"
@@ -421,8 +480,17 @@
         "label": "t:settings.social.whatsapp_float",
         "default": true
       },
-      { "type": "text", "id": "support_phone", "label": "t:settings.social.phone" },
-      { "type": "text", "id": "support_email", "label": "t:settings.social.email", "default": "support@hopits.in" }
+      {
+        "type": "text",
+        "id": "support_phone",
+        "label": "t:settings.social.phone"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "t:settings.social.email",
+        "default": "support@hopits.in"
+      }
     ]
   },
   {

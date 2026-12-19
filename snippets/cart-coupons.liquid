@@ -1,0 +1,77 @@
+{%- comment -%}
+  Coupons the shopper can apply, shown inside the cart.
+
+  Reads the same `coupon_list` theme setting the coupon flip bar reads, so the
+  bar and the cart can never disagree. One line per coupon:
+
+      CODE | offer text | minimum items | minimum spend
+
+  A coupon whose condition the cart does not yet meet is still listed, greyed,
+  with what is missing ("Add 1 more item") -- that is the whole point of showing
+  them here, so a shopper one pair away from "buy any 2" can see it. CSS `order`
+  floats the usable ones to the top; Liquid still loops once, in the merchant's
+  own order.
+
+  Only the usable codes are copyable. A locked code would fail at checkout, and
+  handing someone a code that bounces is worse than not showing it.
+{%- endcomment -%}
+
+{%- if settings.cart_show_coupons and settings.coupon_list != blank and cart.item_count > 0 -%}
+  {%- assign coupon_lines = settings.coupon_list | newline_to_br | split: '<br />' -%}
+
+  <div class="cart-coupons">
+    <p class="cart-coupons__title">{{ 'cart.general.offers_title' | t }}</p>
+
+    <ul class="cart-coupons__list" role="list">
+      {%- for coupon_line in coupon_lines -%}
+        {%- liquid
+          assign row = coupon_line | strip
+          assign parts = row | split: '|'
+          assign code = parts[0] | strip
+          assign text = parts[1] | strip
+          assign min_items = parts[2] | strip | plus: 0
+          assign min_spend = parts[3] | strip | plus: 0
+          assign min_paise = min_spend | times: 100
+          assign items_short = min_items | minus: cart.item_count
+          assign spend_short = min_paise | minus: cart.total_price
+        -%}
+
+        {%- if code != blank -%}
+          {%- if items_short > 0 -%}
+            {%- assign unlock = 'cart.general.offers_unlock_items' | t: count: items_short -%}
+          {%- elsif spend_short > 0 -%}
+            {%- assign spend_money = spend_short | money -%}
+            {%- assign unlock = 'cart.general.offers_unlock_amount' | t: amount: spend_money -%}
+          {%- else -%}
+            {%- assign unlock = '' -%}
+          {%- endif -%}
+
+          <li class="cart-coupons__item{% if unlock != blank %} cart-coupons__item--locked{% endif %}">
+            {%- if unlock == blank -%}
+              <button
+                type="button"
+                class="cart-coupons__code"
+                data-copy-code="{{ code | escape }}"
+                aria-label="{{ 'products.product.copy_code' | t: code: code }}"
+              >
+                {{- code | escape -}}
+              </button>
+            {%- else -%}
+              <span class="cart-coupons__code" aria-hidden="true">{{ code | escape }}</span>
+            {%- endif -%}
+
+            <span class="cart-coupons__text">{{ text | escape }}</span>
+
+            <span class="cart-coupons__state">
+              {%- if unlock == blank -%}
+                {{ 'cart.general.offers_copy' | t }}
+              {%- else -%}
+                {{ unlock }}
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

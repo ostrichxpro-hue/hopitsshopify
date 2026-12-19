@@ -159,7 +159,14 @@
       "update": "Update",
       "free_shipping_progress": "You're {{ amount }} away from free shipping",
       "free_shipping_unlocked": "Free shipping unlocked!",
-      "cart_error": "Something went wrong. Please try again."
+      "cart_error": "Something went wrong. Please try again.",
+      "offers_title": "Coupons for this cart",
+      "offers_unlock_items": {
+        "one": "Add 1 more item",
+        "other": "Add {{ count }} more items"
+      },
+      "offers_unlock_amount": "Add {{ amount }} more",
+      "offers_copy": "Tap to copy"
     }
   },
   "sections": {

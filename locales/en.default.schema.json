@@ -80,6 +80,14 @@
       "mobile_tabbar": "Show mobile bottom bar",
       "mobile_tabbar_info": "App-style navigation fixed to the bottom of the screen on phones."
     },
+    "offers": {
+      "name": "Offers & coupons",
+      "intro": "One list, used by the coupon flip bar and by the cart. Codes are advertised only — create the real code in Shiprocket Fastrr (Indian checkout) and in Shopify Discounts (everywhere else).",
+      "list": "Coupons",
+      "list_info": "One per line: CODE | offer text | minimum items | minimum spend. Leave the last two at 0 for no condition. The cart greys out a coupon until its condition is met.",
+      "in_cart": "Show coupons in the cart",
+      "in_cart_info": "Lists which coupons the shopper can apply right now, and what is still needed to unlock the rest."
+    },
     "sizing": {
       "name": "Kids size guide",
       "intro": "Sizing is the number one reason kids' footwear gets returned. This guide appears on every product page and in the quick add.",

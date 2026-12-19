@@ -5,22 +5,41 @@
   under the header, above the hero, but it is an ordinary section so it can be
   dragged anywhere on the page.
 
-  Each coupon is a block. The code reuses the global [data-copy-code] handler in
-  theme.js, so tapping a code copies it and raises the same toast the product
-  page uses -- there is no new JavaScript here and nothing to keep in sync.
+  The coupons themselves are NOT blocks on this section. They come from the
+  `coupon_list` theme setting (Theme settings -> Offers & coupons), because the
+  cart has to show the same coupons and a section's blocks cannot be read from
+  the cart drawer. One list, two places, no chance of the bar advertising
+  something the cart does not know about. Each line is
+
+      CODE | offer text | minimum items | minimum spend
+
+  and this bar uses only the first two: the conditions are what the cart greys
+  a coupon out on.
+
+  Tapping a code copies it through the global [data-copy-code] handler in
+  theme.js and raises the same toast the product page uses -- there is no new
+  JavaScript here and nothing to keep in sync.
 
   The flip is pure CSS. Every coupon sits stacked in the same box and takes its
-  turn via an animation delay, so the keyframes have to know how many there are:
-  they are written out below from section.blocks.size. That keeps the whole
-  thing in one file with no base.css change, which matters because this section
-  can be pasted straight into Edit code.
+  turn via an animation delay, so the keyframes have to know how many there are;
+  they are written out below from the line count. That keeps the whole thing in
+  one file with no base.css change, which matters because this section can be
+  pasted straight into Edit code.
 
   With one coupon there is nothing to cycle, so it just sits there. With none
   the section renders nothing rather than an empty bar.
 {%- endcomment -%}
 
 {%- liquid
-  assign count = section.blocks.size
+  assign coupon_lines = settings.coupon_list | newline_to_br | split: '<br />'
+  assign count = 0
+  for coupon_line in coupon_lines
+    assign code_check = coupon_line | split: '|' | first | strip
+    if code_check != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+
   assign seconds = section.settings.seconds | at_least: 2
   assign cycle = seconds | times: count
   assign slot = 100 | divided_by: count
@@ -143,27 +162,30 @@
         {%- endif -%}
 
         <div class="coupon-flip__track">
-          {%- for block in section.blocks -%}
-            <div
-              class="coupon-flip__item"
-              style="--cf-i: {{ forloop.index0 }};"
-              {{ block.shopify_attributes }}
-            >
-              {%- if block.settings.text != blank -%}
-                <span class="coupon-flip__text">{{ block.settings.text | escape }}</span>
-              {%- endif -%}
-              {%- if block.settings.code != blank -%}
+          {%- assign slot_index = 0 -%}
+          {%- for coupon_line in coupon_lines -%}
+            {%- liquid
+              assign parts = coupon_line | split: '|'
+              assign code = parts[0] | strip
+              assign text = parts[1] | strip
+            -%}
+            {%- if code != blank -%}
+              <div class="coupon-flip__item" style="--cf-i: {{ slot_index }};">
+                {%- if text != blank -%}
+                  <span class="coupon-flip__text">{{ text | escape }}</span>
+                {%- endif -%}
                 <button
                   type="button"
                   class="coupon-flip__code"
-                  data-copy-code="{{ block.settings.code | escape }}"
-                  aria-label="{{ 'products.product.copy_code' | t: code: block.settings.code }}"
+                  data-copy-code="{{ code | escape }}"
+                  aria-label="{{ 'products.product.copy_code' | t: code: code }}"
                 >
-                  <span>{{ block.settings.code | escape }}</span>
-                  <span class="coupon-flip__hint">{{ block.settings.copy_label | escape }}</span>
+                  <span>{{ code | escape }}</span>
+                  <span class="coupon-flip__hint">{{ section.settings.copy_label | escape }}</span>
                 </button>
-              {%- endif -%}
-            </div>
+              </div>
+              {%- assign slot_index = slot_index | plus: 1 -%}
+            {%- endif -%}
           {%- endfor -%}
         </div>
       </div>
@@ -178,9 +200,10 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Cycles through your live coupons in a single line. Drag this section above the hero to sit it under the menu bar. Codes are advertised here only -- Fastrr codes are set up in Shiprocket and Shopify codes in Discounts."
+      "content": "Cycles through the coupons in Theme settings -> Offers & coupons. The cart reads the same list, so edit the coupons there, not here. Drag this section above the hero to sit it under the menu bar."
     },
     { "type": "text", "id": "prefix", "label": "Lead-in text", "default": "Today's offers", "info": "Hidden on mobile to keep the bar to one line." },
+    { "type": "text", "id": "copy_label", "label": "Copy hint", "default": "Tap to copy" },
     { "type": "range", "id": "seconds", "min": 2, "max": 10, "step": 1, "unit": "s", "label": "Seconds per coupon", "default": 4 },
     { "type": "color", "id": "background", "label": "Background", "default": "#F4F3B6" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#17210F" }
@@ -188,20 +211,16 @@
   "blocks": [
     {
       "type": "coupon",
-      "name": "Coupon",
+      "name": "Coupon (moved)",
       "settings": [
-        { "type": "text", "id": "text", "label": "Offer", "default": "Flat ₹100 off your first order" },
-        { "type": "text", "id": "code", "label": "Code", "default": "HOP100" },
-        { "type": "text", "id": "copy_label", "label": "Copy hint", "default": "Tap to copy" }
+        {
+          "type": "paragraph",
+          "content": "Coupons have moved to Theme settings -> Offers & coupons, so the cart can show the same list. This block does nothing now and can be removed."
+        }
       ]
     }
   ],
   "max_blocks": 8,
-  "presets": [
-    {
-      "name": "Coupon flip bar",
-      "blocks": [{ "type": "coupon" }, { "type": "coupon" }]
-    }
-  ]
+  "presets": [{ "name": "Coupon flip bar" }]
 }
 {% endschema %}

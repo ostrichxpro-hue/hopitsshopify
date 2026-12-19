@@ -2,16 +2,20 @@
 
 ## The store is LIVE
 
-`www.hopits.com` serves theme **`gid://shopify/OnlineStoreTheme/132001071150`**
-("Hopits D2C by Vivek - 18 Dec"), published 18 Dec 2026. It takes roughly 9-10
+`www.hopits.com` serves theme **`gid://shopify/OnlineStoreTheme/132015161390`**
+("Hopits D2C by Vivek - 19 Dec"), published 19 Dec 2026. It takes roughly 9-10
 orders and 2,000 sessions a day. Treat every change as a change to a shop that
 is trading.
 
 Rollback, if a change goes wrong: Shopify admin → Online Store → Themes →
-publish **`131173548078`** ("Hopits D2C by Vivek, Dec"). It is the theme this
-one was duplicated from, so it is identical apart from the coupon flip bar and
-the removed sizing block, and it is unpublished but intact. Older fallback:
-`130129756206` ("Fastrr<Vivek> of Hopits - Vivek June 01_Update").
+publish **`132001071150`** ("Hopits D2C by Vivek - 18 Dec"). It is the theme
+this one was duplicated from, so it is identical apart from the coupon flip bar
+being placed on the homepage, and it is unpublished but intact. Older
+fallbacks: `131173548078` ("Hopits D2C by Vivek, Dec") and `130129756206`
+("Fastrr<Vivek> of Hopits - Vivek June 01_Update").
+
+Each duplicate-and-publish leaves the previous theme behind as a rollback, so
+the theme list grows. Prune the oldest once a release has held for a few days.
 
 Because the theme is live, a `theme_commit` is saved as a version but is NOT
 shown to customers until the theme is published again. Say so when you commit,

@@ -118,6 +118,16 @@
       #cf-{{ section.id }} .coupon-flip__prefix { display: none; }
     }
 
+    {%- if count == 1 -%}
+      /* One coupon is not a cycle. Without this it would still flip out at the
+         end of every pass and blink the only offer off the page. */
+      #cf-{{ section.id }} .coupon-flip__item {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    {%- endif -%}
+
     /* Cycling text is motion. Reduced motion gets the first coupon, held. */
     @media (prefers-reduced-motion: reduce) {
       #cf-{{ section.id }} .coupon-flip__item { animation: none; }

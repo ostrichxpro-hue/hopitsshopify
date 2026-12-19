@@ -2,17 +2,18 @@
 
 ## The store is LIVE
 
-`www.hopits.com` serves theme **`gid://shopify/OnlineStoreTheme/132015161390`**
-("Hopits D2C by Vivek - 19 Dec"), published 19 Dec 2026. It takes roughly 9-10
-orders and 2,000 sessions a day. Treat every change as a change to a shop that
-is trading.
+`www.hopits.com` serves theme **`gid://shopify/OnlineStoreTheme/132015521838`**
+("Hopits D2C by Vivek - 19 Dec coupons"), published 19 Dec 2026. It takes
+roughly 9-10 orders and 2,000 sessions a day. Treat every change as a change to
+a shop that is trading.
 
 Rollback, if a change goes wrong: Shopify admin → Online Store → Themes →
-publish **`132001071150`** ("Hopits D2C by Vivek - 18 Dec"). It is the theme
-this one was duplicated from, so it is identical apart from the coupon flip bar
-being placed on the homepage, and it is unpublished but intact. Older
-fallbacks: `131173548078` ("Hopits D2C by Vivek, Dec") and `130129756206`
-("Fastrr<Vivek> of Hopits - Vivek June 01_Update").
+publish **`132015161390`** ("Hopits D2C by Vivek - 19 Dec"). It is the theme
+this one was duplicated from, so it is identical apart from the coupon list
+moving out of the bar's section blocks into a theme setting and appearing in
+the cart, and it is unpublished but intact. Older fallbacks: `132001071150`
+("Hopits D2C by Vivek - 18 Dec"), `131173548078` ("Hopits D2C by Vivek, Dec")
+and `130129756206` ("Fastrr<Vivek> of Hopits - Vivek June 01_Update").
 
 Each duplicate-and-publish leaves the previous theme behind as a rollback, so
 the theme list grows. Prune the oldest once a release has held for a few days.
@@ -199,6 +200,19 @@ them it cannot be done.
 - Mount points Fastrr needs: `data-type="product"` (inside the product form),
   `data-type="cart"`, `data-type="mini-cart"`.
 - Payments are Razorpay and COD. COD is the majority flow.
+- **Coupon codes live in two separate places and do not sync.** Shiprocket
+  Fastrr has its own coupon engine; Shopify Discounts is a different list. As of
+  19 Dec, `HOP100` exists only in Fastrr and `HOP2` (buy any 2, flat ₹150 off)
+  only in Shopify. A code advertised on the storefront but missing from Fastrr
+  fails for Indian traffic, which is nearly all of it. Create a new code in both
+  before advertising it.
+- The storefront only *advertises* codes. The coupon flip bar and the cart both
+  read `settings.coupon_list` (Theme settings → Offers & coupons), one line per
+  coupon: `CODE | offer text | minimum items | minimum spend`. The minimums are
+  the theme's own display logic — they decide whether the cart shows a coupon as
+  usable or greyed with "Add 1 more item". They do NOT enforce anything; the
+  real conditions live in Fastrr and in Shopify Discounts, so keep the three in
+  step by hand.
 
 Test any checkout change in a browser with timezone emulation across three
 cases: India + Fastrr loads, India + Fastrr never loads, outside India.

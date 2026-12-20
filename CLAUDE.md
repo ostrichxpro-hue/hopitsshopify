@@ -2,18 +2,24 @@
 
 ## The store is LIVE
 
-`www.hopits.com` serves theme **`gid://shopify/OnlineStoreTheme/132015521838`**
-("Hopits D2C by Vivek - 19 Dec coupons"), published 19 Dec 2026. It takes
+`www.hopits.com` serves theme **`gid://shopify/OnlineStoreTheme/132021190702`**
+("Hopits D2C by Vivek - 20 Dec fastrr fix"), published 20 Dec 2026. It takes
 roughly 9-10 orders and 2,000 sessions a day. Treat every change as a change to
 a shop that is trading.
 
 Rollback, if a change goes wrong: Shopify admin → Online Store → Themes →
-publish **`132015161390`** ("Hopits D2C by Vivek - 19 Dec"). It is the theme
-this one was duplicated from, so it is identical apart from the coupon list
-moving out of the bar's section blocks into a theme setting and appearing in
-the cart, and it is unpublished but intact. Older fallbacks: `132001071150`
-("Hopits D2C by Vivek - 18 Dec"), `131173548078` ("Hopits D2C by Vivek, Dec")
-and `130129756206` ("Fastrr<Vivek> of Hopits - Vivek June 01_Update").
+publish **`132015521838`** ("Hopits D2C by Vivek - 19 Dec coupons"). It is the
+theme this one was duplicated from, so it is identical apart from the Fastrr
+fix, and it is unpublished but intact. Older fallbacks: `132015161390`
+("Hopits D2C by Vivek - 19 Dec"), `132001071150` ("Hopits D2C by Vivek -
+18 Dec"), `131173548078` ("Hopits D2C by Vivek, Dec") and `130129756206`
+("Fastrr<Vivek> of Hopits - Vivek June 01_Update").
+
+⚠️ **Every one of those fallbacks still has the dead Buy It Now described under
+RULE 3.** Rolling back to any of them restores that bug: in the cart drawer,
+Indian shoppers get no working way to pay. If a rollback is genuinely needed,
+port the `hpFastrrBuy` definition from `assets/theme.js` into the theme you roll
+back to, in the same session.
 
 Each duplicate-and-publish leaves the previous theme behind as a rollback, so
 the theme list grows. Prune the oldest once a release has held for a few days.

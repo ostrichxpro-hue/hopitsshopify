@@ -199,6 +199,23 @@ them it cannot be done.
   add-to-cart and wiped the injected button.
 - Mount points Fastrr needs: `data-type="product"` (inside the product form),
   `data-type="cart"`, `data-type="mini-cart"`.
+- **Never put a `<script>` inside the cart drawer, or any region the theme
+  re-renders.** `theme.js` refreshes the cart with
+  `root.innerHTML = incoming.innerHTML`, and a script inserted that way is
+  parsed into the DOM but **never executed**. It looks present in devtools and
+  is not running.
+
+  This has already cost real orders. The drawer's Fastrr button calls
+  `onclick="hpFastrrBuy(event)"`; the function was defined in a `<script>`
+  inside `snippets/sr-cart-button.liquid`, right next to the button. After any
+  add to cart the drawer re-rendered, the definition never ran, and the click
+  threw `hpFastrrBuy is not defined` and did nothing. Because Shopify's own
+  button is hidden for Indian timezones, those shoppers had no way to pay at
+  all. It only worked when the page was loaded fresh with items already in the
+  cart, which is why it looked intermittent. Live from 12 Dec, found 20 Dec.
+
+  `hpFastrrBuy` now lives in `assets/theme.js`. Anything the re-rendered markup
+  calls belongs there too.
 - Payments are Razorpay and COD. COD is the majority flow.
 - **Coupon codes live in two separate places and do not sync.** Shiprocket
   Fastrr has its own coupon engine; Shopify Discounts is a different list. As of

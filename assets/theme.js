@@ -1549,6 +1549,56 @@
     }, { passive: true });
   }
 
+  /* --- Fastrr checkout -----------------------------------------------------
+
+     The cart drawer's Fastrr button carries onclick="hpFastrrBuy(event)". This
+     function MUST live here, in a real external script, and not in
+     snippets/sr-cart-button.liquid beside the button.
+
+     Why: the cart root is re-rendered with `root.innerHTML = incoming.innerHTML`
+     after every add to cart. A <script> inserted that way is parsed into the DOM
+     but never executed. So a definition shipped next to the button was present
+     in the markup and still undefined at click time -- the button threw
+     "hpFastrrBuy is not defined" and did nothing. It only worked if the page
+     happened to be loaded fresh with items already in the cart.
+
+     That is the checkout path for Indian traffic, where Shopify's own button is
+     hidden, so the failure left those shoppers with no way to pay at all.
+
+     Fastrr's script can still be loading on a slow mobile connection, so a click
+     waits up to 10 seconds for it before falling back to Shopify's checkout. */
+
+  window.hpFastrrBuy = function (event) {
+    var btn = event && event.currentTarget;
+    var ready = function () {
+      return window.shiprocketCheckoutEvents && typeof window.shiprocketCheckoutEvents.buyCart === 'function';
+    };
+    if (ready()) {
+      window.shiprocketCheckoutEvents.buyCart(event);
+      return;
+    }
+    if (btn) {
+      if (btn.dataset.hpWaiting) return;
+      btn.dataset.hpWaiting = '1';
+      btn.style.opacity = '0.6';
+    }
+    var waited = 0;
+    var timer = setInterval(function () {
+      waited += 200;
+      if (ready()) {
+        clearInterval(timer);
+        if (btn) {
+          delete btn.dataset.hpWaiting;
+          btn.style.opacity = '';
+        }
+        window.shiprocketCheckoutEvents.buyCart(event);
+      } else if (waited >= 10000) {
+        clearInterval(timer);
+        window.location.href = '/checkout';
+      }
+    }, 200);
+  };
+
   /* --- Boot ---------------------------------------------------------------- */
 
   function init(scope) {
